@@ -240,8 +240,9 @@
         <button class="btn ghost small" data-add="keeper">+ حارس</button>
         <button class="btn ghost small" data-add="opp">+ لاعب منافس</button>
         <button class="btn small" id="boardFull">ملء الشاشة</button>
+        <button class="btn small" id="boardRot">قلب الملعب</button>
       </div>
-      <svg id="pitch" viewBox="0 0 680 440" style="width:100%;height:auto;display:block;margin:0 auto;touch-action:none;user-select:none;border-radius:10px"></svg>
+      <div id="pitchBox"><svg id="pitch" viewBox="0 0 680 440" style="width:100%;height:auto;display:block;margin:0 auto;touch-action:none;user-select:none;border-radius:10px"></svg></div>
       <div class="row" style="margin-top:12px">
         <button class="btn danger" id="delSel">حذف المحدد</button>
         <div class="field"><input id="tacName" placeholder="اسم التكتيك للحفظ"></div>
@@ -460,6 +461,9 @@
   #board.full .panel{border:0;border-radius:0;margin:0;padding:6px}
   #board.full svg#pitch{max-width:none!important;width:100%!important;height:calc(100dvh - 190px)!important;min-height:260px}
   #board.full .hint{display:none}
+  #pitchBox{width:100%;display:flex;justify-content:center;align-items:center}
+  #pitchBox.rot{height:calc(min(100vh - 220px, (100vw - 60px) * 680 / 440))}
+  #pitch.rot{width:calc(min(100vh - 220px, (100vw - 60px) * 680 / 440))!important;height:auto!important;flex:none;transform:rotate(90deg)}
   @media print{
     body *{visibility:hidden}
     #receiptBox, #receiptBox *{visibility:visible}
@@ -934,6 +938,14 @@
     const on = !$("board").classList.contains("full");
     $("board").classList.toggle("full", on);
     e.currentTarget.textContent = on ? "إغلاق ملء الشاشة" : "ملء الشاشة";
+  });
+
+  document.getElementById("boardRot").addEventListener("click", e => {
+    const on = !$("pitch").classList.contains("rot");
+    if(on){ $("board").classList.remove("full"); document.getElementById("boardFull").textContent = "ملء الشاشة"; }
+    $("pitch").classList.toggle("rot", on);
+    $("pitchBox").classList.toggle("rot", on);
+    e.currentTarget.textContent = on ? "الملعب أفقي" : "قلب الملعب";
   });
 
   const toSvg = e => {
