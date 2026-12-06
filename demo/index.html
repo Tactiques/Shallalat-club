@@ -258,8 +258,9 @@
         <button class="btn ghost small" data-add="defense">+ لاعب دفاع</button>
         <button class="btn ghost small" data-add="keeper">+ حارس</button>
         <button class="btn ghost small" data-add="opp">+ لاعب منافس</button>
+        <button class="btn small" id="boardFull">ملء الشاشة</button>
       </div>
-      <svg id="pitch" viewBox="0 0 680 440" style="width:100%;max-width:680px;display:block;margin:0 auto;touch-action:none;user-select:none;border-radius:10px"></svg>
+      <svg id="pitch" viewBox="0 0 680 440" style="width:100%;height:auto;display:block;margin:0 auto;touch-action:none;user-select:none;border-radius:10px"></svg>
       <div class="row" style="margin-top:12px">
         <button class="btn danger" id="delSel">حذف المحدد</button>
         <div class="field"><input id="tacName" placeholder="اسم التكتيك للحفظ"></div>
@@ -487,6 +488,10 @@
 </div>
 
 <style>
+  #board.full{position:fixed;inset:0;z-index:50;background:#fff;margin:0;padding:10px;overflow:auto;display:block}
+  #board.full .panel{border:0;border-radius:0;margin:0;padding:6px}
+  #board.full svg#pitch{max-width:none!important;width:100%!important;height:calc(100dvh - 190px)!important;min-height:260px}
+  #board.full .hint{display:none}
   @media print{
     body *{visibility:hidden}
     #receiptBox, #receiptBox *{visibility:visible}
@@ -969,6 +974,12 @@
         <text text-anchor="middle" dy="5" font-size="13" font-weight="700" fill="#fff" style="pointer-events:none">${esc(m.label)}</text>
       </g>`).join("");
   }
+
+  document.getElementById("boardFull").addEventListener("click", e => {
+    const on = !$("board").classList.contains("full");
+    $("board").classList.toggle("full", on);
+    e.currentTarget.textContent = on ? "إغلاق ملء الشاشة" : "ملء الشاشة";
+  });
 
   const toSvg = e => {
     const pt = svg.createSVGPoint();
