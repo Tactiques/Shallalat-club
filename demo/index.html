@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عرض تجريبي - نادي أصدقاء الشلالات لكرة القدم</title>
+<style>
+  :root{
+    --green:#1f7a4d; --green-d:#155a38; --sand:#f6f4ee; --card:#ffffff;
+    --ink:#1d2a24; --muted:#6b776f; --line:#e3e7e4; --red:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;padding:22px 16px;text-align:center}
+  header h1{margin:0;font-size:1.6rem}
+  header p{margin:4px 0 0;opacity:.85;font-size:.95rem}
+  nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  nav button{border:0;background:none;padding:14px 14px;font-size:1rem;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;font-family:inherit}
+  nav button.active{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+  main{max-width:1000px;margin:0 auto;padding:18px 14px 40px}
+  section{display:none}
+  section.active{display:block}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .stat b{display:block;font-size:1.8rem;color:var(--green)}
+  .stat span{color:var(--muted);font-size:.9rem}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .panel h2{margin:0 0 12px;font-size:1.15rem;color:var(--green-d)}
+  .panel h3{margin:14px 0 8px;font-size:1rem;color:var(--green-d)}
+  form.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .field{display:flex;flex-direction:column;flex:1;min-width:130px;gap:4px}
+  .field label{font-size:.85rem;color:var(--muted)}
+  input,select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;width:100%}
+  .btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-size:.95rem;font-family:inherit}
+  .btn:hover{background:var(--green-d)}
+  .btn.danger{background:#fbeae8;color:var(--red)}
+  .btn.ghost{background:#eef3ef;color:var(--green-d)}
+  .btn.small{padding:5px 10px;font-size:.85rem}
+  .tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .tabs2 button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit;color:var(--muted)}
+  .tabs2 button.active{background:var(--green);color:#fff;border-color:var(--green)}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:.92rem}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+  th{background:#f1f5f2;color:var(--green-d);font-weight:700;white-space:nowrap}
+  td.name,th.name{text-align:right}
+  .table-wrap{overflow-x:auto}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap}
+  .W{background:#e3f4ea;color:var(--green)} .D{background:#fdf3d6;color:#8a6a05} .L{background:#fbeae8;color:var(--red)}
+  .G{background:#e3f4ea;color:var(--green)} .N{background:#eef0f2;color:var(--muted)}
+  .grp{background:#e8f0fb;color:#1f4f8a}
+  .empty{color:var(--muted);text-align:center;padding:18px}
+  .hint{color:var(--muted);font-size:.85rem;margin-top:10px}
+  .actions{white-space:nowrap}
+  .pos{font-weight:700;color:var(--green)}
+  .msg{color:var(--green-d);font-size:.9rem;min-height:1.2em;margin-top:6px}
+  .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .gcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfb}
+  .gcard h4{margin:0 0 6px;color:var(--green-d)}
+  .gcard div{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>نادي أصدقاء الشلالات لكرة القدم</h1>
+  <p>تسجيل اللاعبين والحراس، وإدارة اللباس الرياضي، والمباريات والترتيب</p>
+</header>
+
+
+<div style="max-width:1000px;margin:14px auto 0;padding:0 14px">
+  <div style="background:#fff8e1;border:1px solid #f0d77a;border-radius:14px;padding:14px 16px">
+    <b style="color:#7a5a00">هذا عرض تجريبي ببيانات وهمية</b>
+    <div style="color:#5a4a1a;font-size:.92rem;margin-top:4px">
+      الهدف: أن تجربوا التطبيق وتفهموا طريقة العمل قبل بدء الاستخدام الفعلي. أي تغيير تجريه هنا يبقى في متصفحك فقط.
+    </div>
+    <ol style="margin:10px 0 0;padding-right:20px;color:#3d3a2a;font-size:.92rem;line-height:1.9">
+      <li><b>تسجيل اللاعبين:</b> أضف لاعباً جديداً بفئته ومقاسات لباسه، وسجل دفع الاشتراك لكل شهر.</li>
+      <li><b>اللباس الرياضي:</b> اضغط "تم التسليم" عند تسليم القميص والشورت والجوارب.</li>
+      <li><b>المباريات:</b> سجل المباراة بفئتها ووقتها ومكانها، واختر المستدعين من قائمتها.</li>
+      <li><b>الإحصائيات:</b> سجل أهداف كل لاعب وتصدياته وبطاقاته لكل مباراة.</li>
+      <li><b>الحضور والمدرب:</b> سجل حضور المستدعين والتدريبات، وصنّف اللاعبين وقيّمهم.</li>
+      <li><b>السبورة والتدريبات:</b> ارسم تشكيلتك على الملعب، ورتب حصص التدريب من المكتبة.</li>
+    </ol>
+  </div>
+</div>
+
+<nav>
+  <button class="tab active" data-tab="home">الرئيسية</button>
+  <button class="tab" data-tab="players">تسجيل اللاعبين</button>
+  <button class="tab" data-tab="kit">اللباس الرياضي</button>
+  <button class="tab" data-tab="matches">المباريات</button>
+  <button class="tab" data-tab="squad">المستدعون</button>
+  <button class="tab" data-tab="attendance">الحضور</button>
+  <button class="tab" data-tab="coach">المدرب</button>
+  <button class="tab" data-tab="stats">الإحصائيات</button>
+  <button class="tab" data-tab="training">التدريبات</button>
+  <button class="tab" data-tab="board">السبورة</button>
+  <button class="tab" data-tab="table">الترتيب</button>
+  <button class="tab" data-tab="settings">الإعدادات</button>
+</nav>
+
+<main>
+
+  <!-- الرئيسية -->
+  <section id="home" class="active">
+    <div class="cards">
+      <div class="stat"><b id="s-players">0</b><span>إجمالي المسجلين</span></div>
+      <div class="stat"><b id="s-u11">0</b><span>U11</span></div>
+      <div class="stat"><b id="s-u13">0</b><span>U13</span></div>
+      <div class="stat"><b id="s-u15">0</b><span>U15</span></div>
+      <div class="stat"><b id="s-kit">0</b><span>لباس تم تسليمه</span></div>
+      <div class="stat"><b id="s-points">0</b><span>مباراة مسجلة</span></div>
+    </div>
+    <div class="panel">
+      <h2>آخر المباريات</h2>
+      <div id="recent"></div>
+    </div>
+    <p class="hint">ملاحظة: البيانات تُحفظ في متصفح هذا الجهاز فقط.</p>
+  </section>
+
+  <!-- تسجيل اللاعبين -->
+  <section id="players">
+    <div class="panel">
+      <h2>تسجيل لاعب أو حارس مرمى</h2>
+      <form id="playerForm" class="row">
+        <div class="field"><label>الاسم الكامل</label><input id="pName" required placeholder="مثال: أحمد علي"></div>
+        <div class="field"><label>الدور</label>
+          <select id="pRole">
+            <option>لاعب</option>
+            <option>حارس مرمى</option>
+          </select>
+        </div>
+        <div class="field"><label>المسار</label>
+          <select id="pGroup" required>
+            <option value="U11">U11</option>
+            <option value="U13">U13</option>
+            <option value="U15">U15</option>
+          </select>
+        </div>
+        <div class="field"><label>تاريخ الميلاد</label><input id="pBirth" type="date"></div>
+        <div class="field"><label>ولي الأمر (الجوال)</label><input id="pPhone" inputmode="tel" placeholder="05xxxxxxxx"></div>
+        <div class="field"><label>رقم البطاقة الوطنية لولي الأمر</label><input id="pNatId" inputmode="numeric" placeholder="رقم البطاقة"></div>
+        <div class="field"><label>العنوان</label><input id="pAddress" placeholder="الحي / المدينة"></div>
+        <div class="field"><label>عدد الأشهر</label><input id="pMonths" type="number" min="0" value="1"></div>
+        <div class="field"><label>من شهر</label><input id="pMonth" type="month"></div>
+        <div class="field"><label>إلى شهر (اختياري)</label><input id="pMonthTo" type="month"></div>
+        <div class="field"><label>الدفع</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff">
+            <input id="pPaid" type="checkbox" style="width:auto"> تم دفع الاشتراك لهذا الشهر
+          </label>
+        </div>
+        <div class="field"><label>اللباس</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff">
+            <input id="pDelivered" type="checkbox" style="width:auto"> تم تسليم اللباس
+          </label>
+        </div>
+      </form>
+
+      <h3>المقاسات</h3>
+      <form id="playerForm2" class="row">
+        <div class="field"><label>مقاس القميص</label><select id="kShirt"></select></div>
+        <div class="field"><label>مقاس الشورت</label><select id="kShorts"></select></div>
+        <div class="field"><label>مقاس الجوارب الطويلة</label><select id="kSocks"></select></div>
+        <button class="btn" type="submit" form="playerForm">تسجيل اللاعب</button>
+      </form>
+      <div class="msg" id="pMsg"></div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="margin-bottom:12px">
+        <div class="field"><label>الشهر</label><input id="payMonth" type="month"></div>
+        <div class="field"><label>حالة الدفع</label>
+          <select id="payStatus"><option value="all">الكل</option><option value="paid">المؤدون (أخضر)</option><option value="unpaid">غير المؤدين (أحمر)</option></select>
+        </div>
+      </div>
+      <div style="margin-bottom:10px"><input id="pSearch" placeholder="بحث باسم اللاعب"></div>
+      <div class="tabs2" id="filterTabs">
+        <button data-f="الكل" class="active">الكل</button>
+        <button data-f="U11">U11</button>
+        <button data-f="U13">U13</button>
+        <button data-f="U15">U15</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="name">الاسم</th><th>المسار</th><th>الدور</th><th>الجوال</th><th>قميص</th><th>شورت</th><th>جوارب</th><th>الرسوم</th><th>حالة الشهر المحدد</th><th>إجراء</th></tr></thead>
+          <tbody id="playerRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- اللباس الرياضي -->
+  <section id="kit">
+    <div class="panel">
+      <h2>ملخص المقاسات للطلب</h2>
+      <div class="gcards" id="kitSummary"></div>
+      <p class="hint">هذه الأعداد تساعدك على طلب اللباس من المورد حسب كل مسار ومقاس.</p>
+    </div>
+    <div class="panel">
+      <h2>تسليم اللباس</h2>
+      <div class="tabs2" id="kitFilterTabs">
+        <button data-f="الكل" class="active">الكل</button>
+        <button data-f="U11">U11</button>
+        <button data-f="U13">U13</button>
+        <button data-f="U15">U15</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="name">اللاعب</th><th>التسليم</th><th>الحالة</th><th>المسار</th><th>قميص</th><th>شورت</th><th>جوارب</th></tr></thead>
+          <tbody id="kitRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- المباريات -->
+  <section id="matches">
+    <div class="panel">
+      <h2>تسجيل مباراة</h2>
+      <form id="matchForm" class="row">
+        <div class="field"><label>الفئة</label>
+          <select id="mGroup" required><option value="U11">U11</option><option value="U13">U13</option><option value="U15">U15</option></select>
+        </div>
+        <div class="field"><label>التاريخ</label><input id="mDate" type="date" required></div>
+        <div class="field"><label>الوقت</label><input id="mTime" type="time"></div>
+        <div class="field"><label>المنافس</label><input id="mOpp" placeholder="اسم الفريق المنافس" required></div>
+        <div class="field"><label>أهداف الشلالات</label><input id="mUs" type="number" min="0" required></div>
+        <div class="field"><label>أهداف المنافس</label><input id="mThem" type="number" min="0" required></div>
+        <div class="field"><label>اسم الملعب</label><input id="mVenue" placeholder="مثال: ملعب الحي"></div>
+        <div class="field"><label>المكان</label>
+          <select id="mPlace"><option value="home">ملعبنا</option><option value="away">ملعب المنافس</option></select>
+        </div>
+        <button class="btn" type="submit">حفظ</button>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الفئة</th><th>التاريخ</th><th class="name">المنافس</th><th>النتيجة</th><th>المكان</th><th>الحالة</th><th>المستدعون</th><th>إجراء</th></tr></thead>
+          <tbody id="matchRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- السبورة -->
+  <section id="board">
+    <div class="panel">
+      <h2>سبورة الملعب التكتيكية</h2>
+      <div class="tabs2" id="formations">
+        <button data-form="442">4-4-2</button>
+        <button data-form="433">4-3-3</button>
+        <button data-form="352">3-5-2</button>
+        <button data-form="clear">فارغ</button>
+      </div>
+      <div class="tabs2">
+        <button class="btn ghost small" data-add="attack">+ لاعب هجوم</button>
+        <button class="btn ghost small" data-add="defense">+ لاعب دفاع</button>
+        <button class="btn ghost small" data-add="keeper">+ حارس</button>
+        <button class="btn ghost small" data-add="opp">+ لاعب منافس</button>
+      </div>
+      <svg id="pitch" viewBox="0 0 680 440" style="width:100%;max-width:680px;display:block;margin:0 auto;touch-action:none;user-select:none;border-radius:10px"></svg>
+      <div class="row" style="margin-top:12px">
+        <button class="btn danger" id="delSel">حذف المحدد</button>
+        <div class="field"><input id="tacName" placeholder="اسم التكتيك للحفظ"></div>
+        <button class="btn" id="saveTac">حفظ التكتيك</button>
+      </div>
+      <div class="msg" id="bMsg"></div>
+      <p class="hint">اسحب الدائرة لتحريكها. انقر عليها لتحديدها ثم اضغط "حذف المحدد" لإزالتها. الألوان: أحمر للهجوم، أزرق للدفاع، ذهبي للحارس، رمادي للمنافس.</p>
+    </div>
+    <div class="panel">
+      <h2>التكتيكات المحفوظة</h2>
+      <div id="tacList"></div>
+    </div>
+  </section>
+
+  <!-- التدريبات -->
+  <section id="training">
+    <div class="panel">
+      <h2>إضافة تدريب جديد</h2>
+      <form id="drillForm" class="row">
+        <div class="field"><label>اسم التدريب</label><input id="dName" required placeholder="مثال: تمرير طويل"></div>
+        <div class="field"><label>الدور</label>
+          <select id="dRole"><option value="players">اللاعبون</option><option value="defenders">المدافعون</option><option value="keepers">الحراس</option><option value="general">عام</option></select>
+        </div>
+        <div class="field"><label>المدة (دقيقة)</label><input id="dMin" type="number" min="1" value="10" required></div>
+        <div class="field" style="flex:2"><label>وصف مختصر</label><input id="dDesc" placeholder="كيف يُنفذ التدريب"></div>
+        <button class="btn" type="submit">إضافة التدريب</button>
+      </form>
+      <div class="msg" id="dMsg"></div>
+    </div>
+    <div class="panel">
+      <h2>تخطيط حصة تدريبية</h2>
+      <form id="sessionForm" class="row">
+        <div class="field"><label>الفئة</label>
+          <select id="tGroup"><option>U11</option><option>U13</option><option>U15</option></select>
+        </div>
+        <div class="field"><label>التاريخ</label><input id="tDate" type="date" required></div>
+        <div class="field"><label>عنوان الحصة</label><input id="tTitle" placeholder="مثال: حصة التسديد والتمركز"></div>
+      </form>
+      <h3>اختر التدريبات (تُحسب المدة تلقائياً)</h3>
+      <div id="drillPicker"></div>
+      <div style="margin-top:12px"><button class="btn" type="submit" form="sessionForm">حفظ الحصة</button></div>
+      <div class="msg" id="tMsg"></div>
+    </div>
+    <div class="panel">
+      <h2>الحصص المخططة</h2>
+      <div id="sessionList"></div>
+    </div>
+  </section>
+
+  <!-- المدرب -->
+  <section id="coach">
+    <div class="panel">
+      <h2>القائمة الأولية للمدرب وتنقيط اللاعبين</h2>
+      <div class="tabs2" id="coachFilterTabs">
+        <button data-f="الكل" class="active">الكل</button>
+        <button data-f="U11">U11</button>
+        <button data-f="U13">U13</button>
+        <button data-f="U15">U15</button>
+      </div>
+      <div class="tabs2" id="coachLevelTabs">
+        <button data-f="الكل" class="active">كل التصنيفات</button>
+        <button data-f="A">A</button>
+        <button data-f="B">B</button>
+        <button data-f="C">C</button>
+      </div>
+      <p class="hint" id="coachInfo"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th class="name">اللاعب</th><th>المسار</th><th>الدور</th><th>التنقيط (من 10)</th><th>التصنيف</th><th>القائمة الأولية</th><th class="name">ملاحظة المدرب</th></tr></thead>
+          <tbody id="coachRows"></tbody>
+        </table>
+      </div>
+      <p class="hint">التنقيط يرتب اللاعبين تلقائياً من الأعلى إلى الأدنى. فعّل "القائمة الأولية" للاعبين الذين اختارهم المدرب للمرحلة الأولى.</p>
+    </div>
+  </section>
+
+  <!-- الحضور -->
+  <section id="attendance">
+    <div class="panel">
+      <h2>تسجيل الحضور</h2>
+      <div class="row" style="margin-bottom:10px">
+        <div class="field"><label>النوع</label>
+          <select id="attType"><option value="match">مباراة (المستدعون)</option><option value="training">حصة تدريبية</option></select>
+        </div>
+        <div class="field"><label>المباراة / الحصة</label><select id="attItem"></select></div>
+      </div>
+      <div class="hint" id="attInfo"></div>
+      <div class="row" style="margin:8px 0">
+        <div class="field"><select id="attGroup"><option value="الكل">كل الفئات</option><option>U11</option><option>U13</option><option>U15</option></select></div>
+        <div class="field"><input id="attSearch" placeholder="بحث بالاسم"></div>
+      </div>
+      <div id="attList" style="margin-top:10px"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="attSave">حفظ الحضور</button>
+        <button class="btn ghost" id="attAll">تحديد الكل</button>
+        <button class="btn ghost" id="attNone">إلغاء الكل</button>
+      </div>
+      <div class="msg" id="attMsg"></div>
+    </div>
+    <div class="panel">
+      <h2>نسبة حضور اللاعبين</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="name">اللاعب</th><th>المسار</th><th>التدريبات (حضر / الإجمالي)</th><th>المباريات (حضر / المستدعى)</th></tr></thead>
+          <tbody id="attSummary"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- المستدعون -->
+  <section id="squad">
+    <div class="panel">
+      <h2>استدعاء اللاعبين للمباراة</h2>
+      <div class="row" style="margin-bottom:10px">
+        <div class="field"><label>المباراة</label><select id="qMatch"></select></div>
+      </div>
+      <div class="hint" id="qInfo"></div>
+      <div class="row" style="margin:8px 0">
+        <div class="field"><select id="qGroup"><option value="الكل">كل الفئات</option><option>U11</option><option>U13</option><option>U15</option></select></div>
+        <div class="field"><input id="qSearch" placeholder="بحث بالاسم"></div>
+      </div>
+      <div id="qList" style="margin-top:10px"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="qSave">حفظ المستدعين</button>
+        <button class="btn ghost" id="qAll">تحديد الكل</button>
+        <button class="btn ghost" id="qNone">إلغاء الكل</button>
+      </div>
+      <div class="msg" id="qMsg"></div>
+      <p class="hint">تظهر هنا فقط اللاعبون في فئة المباراة المختارة. المستدعون فقط يظهرون لاحقاً في تسجيل إحصائيات تلك المباراة.</p>
+    </div>
+  </section>
+
+  <!-- الإحصائيات -->
+  <section id="stats">
+    <div class="panel">
+      <h2>تسجيل إحصائيات لاعب في مباراة</h2>
+      <form id="statForm" class="row">
+        <div class="field"><label>المباراة</label><select id="sMatch" required></select></div>
+        <div class="field"><label>اللاعب / الحارس</label><select id="sPlayer" required></select></div>
+        <div class="field"><label>الأهداف</label><input id="sGoals" type="number" min="0" value="0"></div>
+        <div class="field"><label>التمريرات الحاسمة</label><input id="sAssists" type="number" min="0" value="0"></div>
+        <div class="field"><label>التصديات (للحراس)</label><input id="sSaves" type="number" min="0" value="0"></div>
+        <div class="field"><label>بطاقات صفراء</label><input id="sYellow" type="number" min="0" value="0"></div>
+        <div class="field"><label>بطاقات حمراء</label><input id="sRed" type="number" min="0" value="0"></div>
+        <button class="btn" type="submit">حفظ</button>
+      </form>
+      <div class="msg" id="sMsg"></div>
+      <p class="hint">إذا سُجلت إحصائيات للاعب نفسه في المباراة نفسها، تُستبدل القيم السابقة ولا تُضاف مرتين.</p>
+    </div>
+
+    <div class="panel">
+      <h2>مجموع إحصائيات اللاعبين</h2>
+      <div class="tabs2" id="statFilterTabs">
+        <button data-f="الكل" class="active">الكل</button>
+        <button data-f="U11">U11</button>
+        <button data-f="U13">U13</button>
+        <button data-f="U15">U15</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th class="name">اللاعب</th><th>المسار</th><th>الدور</th><th>المباريات</th><th>الأهداف</th><th>التمريرات الحاسمة</th><th>التصديات</th><th>صفراء</th><th>حمراء</th></tr></thead>
+          <tbody id="statRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>سجل الإدخالات</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="name">المباراة</th><th class="name">اللاعب</th><th>أهداف</th><th>تمريرات</th><th>تصديات</th><th>صفراء</th><th>حمراء</th><th>إجراء</th></tr></thead>
+          <tbody id="statLog"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section id="settings">
+    <div class="panel">
+      <h2>إعدادات الرسوم</h2>
+      <form class="row" id="settingsForm">
+        <div class="field"><label>واجب الانخراط</label><input type="number" id="setJoin" min="0" step="1"></div>
+        <div class="field"><label>الاشتراك الشهري</label><input type="number" id="setMonthly" min="0" step="1"></div>
+        <button class="btn" type="submit">حفظ</button>
+      </form>
+      <p style="color:var(--muted);font-size:.9rem">تُطبَّق هذه القيم على كل لاعب يتم تسجيله بعد الحفظ.</p>
+    </div>
+  </section>
+
+  <!-- الترتيب -->
+  <section id="table">
+    <div class="panel">
+      <h2>جدول الترتيب</h2>
+      <div class="tabs2" id="tableFilterTabs">
+        <button data-f="U11" class="active">U11</button>
+        <button data-f="U13">U13</button>
+        <button data-f="U15">U15</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th class="name">الفريق</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>له</th><th>عليه</th><th>الفارق</th><th>النقاط</th></tr></thead>
+          <tbody id="tableRows"></tbody>
+        </table>
+      </div>
+      <p class="hint">النظام: فوز = 3 نقاط، تعادل = نقطة، خسارة = صفر.</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="confirmModal" style="display:none;position:fixed;inset:0;background:#0008;z-index:30;padding:10px">
+  <div style="background:#fff;max-width:380px;margin:30vh auto 0;border-radius:14px;padding:22px;text-align:center;color:var(--ink)">
+    <p id="confirmText" style="font-size:1.05rem;margin:0 0 16px"></p>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="btn" id="confirmYes">تأكيد</button>
+      <button class="btn ghost" id="confirmNo">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div id="receiptModal" style="display:none;position:fixed;inset:0;background:#0008;z-index:20;overflow:auto;padding:10px">
+  <div id="receiptBox" style="background:#fff;max-width:480px;margin:30px auto;border-radius:14px;padding:22px;color:var(--ink)"></div>
+</div>
+
+<style>
+  @media print{
+    body *{visibility:hidden}
+    #receiptBox, #receiptBox *{visibility:visible}
+    #receiptBox{position:absolute;left:0;top:0;width:100%;margin:0;box-shadow:none}
+    .noprint{display:none !important}
+  }
+</style>
+
+<script>
+(function(){
+  const KEY = "shallalat-club-v1";
+  const GROUPS = ["U11","U13","U15"];
+  const SIZES = ["6-8","8-10","10-12","12-14","14-16","S","M","L","XL"];
+  const DEMO_SEED = {"players": [{"id": "demo-p1", "name": "آدم الكردي", "role": "حارس مرمى", "group": "U11", "birth": "", "phone": "0553464097", "kit": {"shirt": "10-12", "shorts": "12-14", "socks": "10-12"}, "delivered": true, "receiptNo": 1, "natId": "1177777868", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": true}, "shortlisted": true, "coachRating": 9.0, "level": "A", "coachNote": "قائد الفريق"}, {"id": "demo-p2", "name": "محمد الخطيب", "role": "لاعب", "group": "U11", "birth": "", "phone": "0581924865", "kit": {"shirt": "10-12", "shorts": "12-14", "socks": "10-12"}, "delivered": true, "receiptNo": 2, "natId": "1644854973", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": false}, "shortlisted": true, "coachRating": 8.5, "level": "A", "coachNote": "سرعة جيدة"}, {"id": "demo-p3", "name": "ليث العلي", "role": "لاعب", "group": "U11", "birth": "", "phone": "0538816302", "kit": {"shirt": "10-12", "shorts": "10-12", "socks": "12-14"}, "delivered": false, "receiptNo": 3, "natId": "1549008934", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": true}, "shortlisted": true, "coachRating": 8.0, "level": "B", "coachNote": "يحتاج تحسين التمرير"}, {"id": "demo-p4", "name": "عادل البكري", "role": "لاعب", "group": "U11", "birth": "", "phone": "0519375836", "kit": {"shirt": "10-12", "shorts": "10-12", "socks": "12-14"}, "delivered": true, "receiptNo": 4, "natId": "1163469421", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": false}, "shortlisted": true, "coachRating": 7.5, "level": "B", "coachNote": "تمركز جيد"}, {"id": "demo-p5", "name": "رامي المصري", "role": "لاعب", "group": "U11", "birth": "", "phone": "0585893910", "kit": {"shirt": "10-12", "shorts": "10-12", "socks": "10-12"}, "delivered": true, "receiptNo": 5, "natId": "1719659571", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": true}, "shortlisted": false, "coachRating": 7.0, "level": "B", "coachNote": "مجتهد"}, {"id": "demo-p6", "name": "سليم سعيد", "role": "لاعب", "group": "U11", "birth": "", "phone": "0588590039", "kit": {"shirt": "12-14", "shorts": "10-12", "socks": "10-12"}, "delivered": false, "receiptNo": 6, "natId": "1150017772", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": false}, "shortlisted": false, "coachRating": 6.5, "level": "C", "coachNote": "يحتاج لياقة"}, {"id": "demo-p7", "name": "ماجد الزعبي", "role": "لاعب", "group": "U11", "birth": "", "phone": "0584714297", "kit": {"shirt": "10-12", "shorts": "12-14", "socks": "12-14"}, "delivered": true, "receiptNo": 7, "natId": "1254892713", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true}, "shortlisted": false, "level": "C", "coachNote": "قائد الفريق"}, {"id": "demo-p8", "name": "أحمد الحداد", "role": "لاعب", "group": "U11", "birth": "", "phone": "0582569631", "kit": {"shirt": "10-12", "shorts": "12-14", "socks": "10-12"}, "delivered": true, "receiptNo": 8, "natId": "1210655224", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true}, "shortlisted": false, "level": "C", "coachNote": "سرعة جيدة"}, {"id": "demo-p9", "name": "آدم النجار", "role": "حارس مرمى", "group": "U13", "birth": "", "phone": "0588061052", "kit": {"shirt": "12-14", "shorts": "14-16", "socks": "12-14"}, "delivered": true, "receiptNo": 9, "natId": "1688136138", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": true}, "shortlisted": true, "coachRating": 9.0, "level": "A", "coachNote": "قائد الفريق"}, {"id": "demo-p10", "name": "محمد الحسن", "role": "لاعب", "group": "U13", "birth": "", "phone": "0518427393", "kit": {"shirt": "12-14", "shorts": "12-14", "socks": "14-16"}, "delivered": true, "receiptNo": 10, "natId": "1830573909", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": false}, "shortlisted": true, "coachRating": 8.5, "level": "A", "coachNote": "سرعة جيدة"}, {"id": "demo-p11", "name": "ليث الكردي", "role": "لاعب", "group": "U13", "birth": "", "phone": "0581366283", "kit": {"shirt": "14-16", "shorts": "14-16", "socks": "14-16"}, "delivered": false, "receiptNo": 11, "natId": "1728742260", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": true}, "shortlisted": true, "coachRating": 8.0, "level": "B", "coachNote": "يحتاج تحسين التمرير"}, {"id": "demo-p12", "name": "عادل الخطيب", "role": "لاعب", "group": "U13", "birth": "", "phone": "0570825377", "kit": {"shirt": "14-16", "shorts": "14-16", "socks": "12-14"}, "delivered": true, "receiptNo": 12, "natId": "1952958473", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": false}, "shortlisted": true, "coachRating": 7.5, "level": "B", "coachNote": "تمركز جيد"}, {"id": "demo-p13", "name": "رامي العلي", "role": "لاعب", "group": "U13", "birth": "", "phone": "0534127884", "kit": {"shirt": "12-14", "shorts": "12-14", "socks": "14-16"}, "delivered": true, "receiptNo": 13, "natId": "1663925448", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": true}, "shortlisted": false, "coachRating": 7.0, "level": "B", "coachNote": "مجتهد"}, {"id": "demo-p14", "name": "سليم البكري", "role": "لاعب", "group": "U13", "birth": "", "phone": "0576453392", "kit": {"shirt": "14-16", "shorts": "14-16", "socks": "14-16"}, "delivered": false, "receiptNo": 14, "natId": "1753864767", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": false}, "shortlisted": false, "coachRating": 6.5, "level": "C", "coachNote": "يحتاج لياقة"}, {"id": "demo-p15", "name": "ماجد المصري", "role": "لاعب", "group": "U13", "birth": "", "phone": "0519824854", "kit": {"shirt": "12-14", "shorts": "14-16", "socks": "12-14"}, "delivered": true, "receiptNo": 15, "natId": "1912973887", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true}, "shortlisted": false, "level": "C", "coachNote": "قائد الفريق"}, {"id": "demo-p16", "name": "أحمد سعيد", "role": "لاعب", "group": "U13", "birth": "", "phone": "0555909953", "kit": {"shirt": "12-14", "shorts": "14-16", "socks": "14-16"}, "delivered": true, "receiptNo": 16, "natId": "1142098469", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true}, "shortlisted": false, "level": "C", "coachNote": "سرعة جيدة"}, {"id": "demo-p17", "name": "آدم الزعبي", "role": "حارس مرمى", "group": "U15", "birth": "", "phone": "0599686414", "kit": {"shirt": "14-16", "shorts": "M", "socks": "M"}, "delivered": true, "receiptNo": 17, "natId": "1947283415", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": true}, "shortlisted": true, "coachRating": 9.0, "level": "A", "coachNote": "قائد الفريق"}, {"id": "demo-p18", "name": "محمد الحداد", "role": "لاعب", "group": "U15", "birth": "", "phone": "0552110478", "kit": {"shirt": "S", "shorts": "M", "socks": "S"}, "delivered": true, "receiptNo": 18, "natId": "1738199795", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": false}, "shortlisted": true, "coachRating": 8.5, "level": "A", "coachNote": "سرعة جيدة"}, {"id": "demo-p19", "name": "ليث النجار", "role": "لاعب", "group": "U15", "birth": "", "phone": "0576662562", "kit": {"shirt": "M", "shorts": "S", "socks": "14-16"}, "delivered": false, "receiptNo": 19, "natId": "1200497933", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": true}, "shortlisted": true, "coachRating": 8.0, "level": "B", "coachNote": "يحتاج تحسين التمرير"}, {"id": "demo-p20", "name": "عادل الحسن", "role": "لاعب", "group": "U15", "birth": "", "phone": "0546230636", "kit": {"shirt": "S", "shorts": "M", "socks": "M"}, "delivered": true, "receiptNo": 20, "natId": "1169793196", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": false}, "shortlisted": true, "coachRating": 7.5, "level": "B", "coachNote": "تمركز جيد"}, {"id": "demo-p21", "name": "رامي الكردي", "role": "لاعب", "group": "U15", "birth": "", "phone": "0518142912", "kit": {"shirt": "M", "shorts": "M", "socks": "S"}, "delivered": true, "receiptNo": 21, "natId": "1794849312", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": true}, "shortlisted": false, "coachRating": 7.0, "level": "B", "coachNote": "مجتهد"}, {"id": "demo-p22", "name": "سليم الخطيب", "role": "لاعب", "group": "U15", "birth": "", "phone": "0587570629", "kit": {"shirt": "M", "shorts": "S", "socks": "S"}, "delivered": false, "receiptNo": 22, "natId": "1869473236", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true, "2026-11": true, "2026-12": false}, "shortlisted": false, "coachRating": 6.5, "level": "C", "coachNote": "يحتاج لياقة"}, {"id": "demo-p23", "name": "ماجد العلي", "role": "لاعب", "group": "U15", "birth": "", "phone": "0561780050", "kit": {"shirt": "M", "shorts": "S", "socks": "14-16"}, "delivered": true, "receiptNo": 23, "natId": "1595741540", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true}, "shortlisted": false, "level": "C", "coachNote": "قائد الفريق"}, {"id": "demo-p24", "name": "أحمد البكري", "role": "لاعب", "group": "U15", "birth": "", "phone": "0557709585", "kit": {"shirt": "14-16", "shorts": "M", "socks": "14-16"}, "delivered": true, "receiptNo": 24, "natId": "1630098818", "address": "الحي الشرقي", "startMonth": "2026-09", "endMonth": "2026-12", "fees": {"join": 0, "monthly": 0, "months": 0, "total": 0}, "payments": {"2026-10": true}, "shortlisted": false, "level": "C", "coachNote": "سرعة جيدة"}], "matches": [{"id": "demo-m4", "group": "U11", "date": "2026-11-29", "time": "10:00", "venue": "ملعب المنافس", "opp": "أبطال الغد", "us": 4, "them": 2, "place": "away", "squad": ["demo-p1", "demo-p2", "demo-p3", "demo-p4", "demo-p5", "demo-p6", "demo-p7", "demo-p8"], "attendance": {"demo-p1": true, "demo-p2": true, "demo-p3": true, "demo-p4": true, "demo-p5": true, "demo-p6": true, "demo-p7": true, "demo-p8": true}}, {"id": "demo-m3", "group": "U15", "date": "2026-11-22", "time": "18:00", "venue": "ملعبنا الرئيسي", "opp": "شباب الأمل", "us": 1, "them": 3, "place": "home", "squad": [], "attendance": {}}, {"id": "demo-m2", "group": "U13", "date": "2026-11-15", "time": "16:30", "venue": "ملعب المنافس", "opp": "نجوم الشرق", "us": 2, "them": 2, "place": "away", "squad": ["demo-p9", "demo-p10", "demo-p11", "demo-p12", "demo-p13", "demo-p14", "demo-p15", "demo-p16"], "attendance": {"demo-p9": true, "demo-p10": true, "demo-p11": true, "demo-p12": true, "demo-p13": true, "demo-p14": true, "demo-p15": true, "demo-p16": true}}, {"id": "demo-m1", "group": "U11", "date": "2026-11-08", "time": "10:00", "venue": "ملعب الحي", "opp": "نادي النهضة", "us": 3, "them": 1, "place": "home", "squad": ["demo-p1", "demo-p2", "demo-p3", "demo-p4", "demo-p5", "demo-p6", "demo-p7"], "attendance": {"demo-p1": true, "demo-p2": true, "demo-p3": true, "demo-p4": true, "demo-p5": true, "demo-p6": true, "demo-p7": false, "demo-p8": true}}], "stats": [{"id": "demo-s1", "matchId": "demo-m4", "playerId": "demo-p1", "goals": 0, "assists": 0, "saves": 3, "yellow": 0, "red": 0}, {"id": "demo-s2", "matchId": "demo-m4", "playerId": "demo-p2", "goals": 1, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s3", "matchId": "demo-m4", "playerId": "demo-p3", "goals": 0, "assists": 1, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s4", "matchId": "demo-m4", "playerId": "demo-p4", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s5", "matchId": "demo-m4", "playerId": "demo-p5", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s6", "matchId": "demo-m4", "playerId": "demo-p6", "goals": 1, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s7", "matchId": "demo-m4", "playerId": "demo-p7", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s8", "matchId": "demo-m4", "playerId": "demo-p8", "goals": 0, "assists": 1, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s9", "matchId": "demo-m3", "playerId": "demo-p17", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s10", "matchId": "demo-m3", "playerId": "demo-p18", "goals": 1, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s11", "matchId": "demo-m3", "playerId": "demo-p19", "goals": 0, "assists": 1, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s12", "matchId": "demo-m3", "playerId": "demo-p20", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s13", "matchId": "demo-m3", "playerId": "demo-p21", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s14", "matchId": "demo-m3", "playerId": "demo-p22", "goals": 1, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s15", "matchId": "demo-m3", "playerId": "demo-p23", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s16", "matchId": "demo-m3", "playerId": "demo-p24", "goals": 0, "assists": 1, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s17", "matchId": "demo-m2", "playerId": "demo-p9", "goals": 0, "assists": 0, "saves": 3, "yellow": 0, "red": 0}, {"id": "demo-s18", "matchId": "demo-m2", "playerId": "demo-p10", "goals": 1, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s19", "matchId": "demo-m2", "playerId": "demo-p11", "goals": 0, "assists": 1, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s20", "matchId": "demo-m2", "playerId": "demo-p12", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s21", "matchId": "demo-m2", "playerId": "demo-p13", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s22", "matchId": "demo-m2", "playerId": "demo-p14", "goals": 1, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s23", "matchId": "demo-m2", "playerId": "demo-p15", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s24", "matchId": "demo-m2", "playerId": "demo-p16", "goals": 0, "assists": 1, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s25", "matchId": "demo-m1", "playerId": "demo-p1", "goals": 0, "assists": 0, "saves": 3, "yellow": 0, "red": 0}, {"id": "demo-s26", "matchId": "demo-m1", "playerId": "demo-p2", "goals": 1, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s27", "matchId": "demo-m1", "playerId": "demo-p3", "goals": 0, "assists": 1, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s28", "matchId": "demo-m1", "playerId": "demo-p4", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s29", "matchId": "demo-m1", "playerId": "demo-p5", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s30", "matchId": "demo-m1", "playerId": "demo-p6", "goals": 1, "assists": 0, "saves": 0, "yellow": 0, "red": 0}, {"id": "demo-s31", "matchId": "demo-m1", "playerId": "demo-p7", "goals": 0, "assists": 0, "saves": 0, "yellow": 0, "red": 0}], "sessions": [{"id": "demo-t1", "group": "U11", "date": "2026-12-02", "title": "حصة التسديد والتمركز", "drills": ["p2", "p1", "k1", "g1", "g2"], "attendance": {"demo-p1": true, "demo-p2": true, "demo-p3": true, "demo-p4": false, "demo-p5": true, "demo-p6": true, "demo-p7": true, "demo-p8": false}}, {"id": "demo-t2", "group": "U13", "date": "2026-12-03", "title": "حصة الدفاع والتغطية", "drills": ["g1", "d1", "d2", "d3", "k3", "g2"], "attendance": {"demo-p9": true, "demo-p10": true, "demo-p11": true, "demo-p12": true, "demo-p13": true, "demo-p14": true}}], "tactics": [], "customDrills": [], "receiptSeq": 24};
+  let data = JSON.parse(JSON.stringify(DEMO_SEED));
+  data.settings = data.settings || { join: 250, monthly: 50 };
+  try { data = Object.assign(data, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e){}
+  if(!Array.isArray(data.players)) data.players = [];
+  if(!Array.isArray(data.stats)) data.stats = [];
+  if(!Array.isArray(data.sessions)) data.sessions = [];
+  if(!Array.isArray(data.tactics)) data.tactics = [];
+
+  // مكتبة التدريبات حسب الدور
+  const ROLE_LABEL = {players:"اللاعبون (الوسط والهجوم)", defenders:"المدافعون", keepers:"الحراس", general:"عام لكل المراكز"};
+  const BASE_DRILLS = [
+    {id:"p1", role:"players", minutes:15, name:"تمرير وحركة بدون كرة", desc:"تمرير سريع بالمثلثات ثم حركة لتلقي الكرة في المساحات."},
+    {id:"p2", role:"players", minutes:15, name:"التسديد بعد التمرير", desc:"سلسلة تمريرات قصيرة ثم تسديد نحو المرمى من داخل منطقة الجزاء."},
+    {id:"p3", role:"players", minutes:10, name:"الضغط المضاد", desc:"عند فقدان الكرة يضغط اللاعبون القريبون لاستعادتها خلال ثوانٍ."},
+    {id:"p4", role:"players", minutes:20, name:"لعب 4 ضد 4 بهدفين", desc:"مباراة مصغرة تركز على التمركز واللعب بلمسة أو لمستين."},
+    {id:"d1", role:"defenders", minutes:10, name:"الرقابة الفردية 1 ضد 1", desc:"المدافع يلاحق المهاجم ويمنعه من التقدم نحو المرمى."},
+    {id:"d2", role:"defenders", minutes:15, name:"تنظيم خط الدفاع", desc:"التحرك الجماعي لخط الدفاع معاً للحفاظ على المسافات."},
+    {id:"d3", role:"defenders", minutes:10, name:"التغطية خلف المدافع", desc:"أحد المدافعين يتقدم والآخر يغطيه من الخلف عند الهجوم المضاد."},
+    {id:"d4", role:"defenders", minutes:10, name:"إبعاد الكرات العرضية", desc:"تدريب على إبعاد الكرات العالية في المنطقة بأمان."},
+    {id:"k1", role:"keepers", minutes:10, name:"التصدي للتسديدات القوية", desc:"تسديدات متتالية من مسافة قريبة وتصدٍ بالقدمين واليدين."},
+    {id:"k2", role:"keepers", minutes:10, name:"الخروج للكرات العرضية", desc:"الحارس يخرج لالتقاط الكرات العرضية ويتحكم فيها."},
+    {id:"k3", role:"keepers", minutes:10, name:"التوزيع والبدء من الخلف", desc:"تمرير الكرة للمدافعين بالقدم أو اليد لبناء الهجمة."},
+    {id:"k4", role:"keepers", minutes:10, name:"التصدي لضربات الجزاء", desc:"تسديد ضربات جزاء فردية والحارس يتصدى لها."},
+    {id:"g1", role:"general", minutes:10, name:"إحماء ديناميكي", desc:"جري خفيف وتمارين تمدد وحركات للقدمين قبل الحصة."},
+    {id:"g2", role:"general", minutes:10, name:"تهدئة وتمارين ختامية", desc:"جري هادئ وتمدد للعضلات مع مراجعة سريعة لأهم النقاط."}
+  ];
+
+  if(!Array.isArray(data.customDrills)) data.customDrills = [];
+  const DRILLS = BASE_DRILLS.concat(data.customDrills);
+  const drillById = id => DRILLS.find(d => d.id === id);
+  // توافق مع النسخة السابقة: تحويل members إلى players
+  if(Array.isArray(data.members)){ data.players = data.players.concat(data.members.map(m => ({id:m.id,name:m.name,role:m.pos==="حارس مرمى"?"حارس مرمى":"لاعب",group:"",birth:"",phone:m.phone||"",kit:{shirt:"",shorts:"",socks:""},delivered:false}))); delete data.members; }
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+
+  // ملء قوائم المقاسات
+  const sizeOptions = () => SIZES.map(s => `<option>${s}</option>`).join("");
+  $("kShirt").innerHTML = sizeOptions();
+  $("kShorts").innerHTML = sizeOptions();
+  $("kSocks").innerHTML = sizeOptions();
+  $("kShirt").value = "10-12"; $("kShorts").value = "10-12"; $("kSocks").value = "10-12";
+
+  // التبويبات الرئيسية
+  document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === btn.dataset.tab));
+  }));
+
+  // فلاتر المسار
+  let playerFilter = "الكل", kitFilter = "الكل";
+  function bindFilter(containerId, setter){
+    document.querySelectorAll(`#${containerId} button`).forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(`#${containerId} button`).forEach(x => x.classList.toggle("active", x === b));
+      setter(b.dataset.f); render();
+    }));
+  }
+  bindFilter("filterTabs", v => playerFilter = v);
+  bindFilter("kitFilterTabs", v => kitFilter = v);
+
+  $("payMonth").value = new Date().toISOString().slice(0,7);
+  $("pMonth").value = new Date().toISOString().slice(0,7);
+  $("payMonth").addEventListener("change", () => render());
+  $("payStatus").addEventListener("change", () => render());
+
+  const resultOf = m => m.us > m.them ? "W" : m.us === m.them ? "D" : "L";
+  const resultText = {W:"فوز", D:"تعادل", L:"خسارة"};
+  const kitComplete = p => p.kit && p.kit.shirt && p.kit.shorts && p.kit.socks;
+
+  function renderSettings(){
+    $("setJoin").value = data.settings?.join ?? 0;
+    $("setMonthly").value = data.settings?.monthly ?? 0;
+  }
+  $("settingsForm").addEventListener("submit", e => {
+    e.preventDefault();
+    data.settings = { join: Number($("setJoin").value) || 0, monthly: Number($("setMonthly").value) || 0 };
+    save();
+    renderSettings();
+  });
+
+  // تسجيل لاعب
+  $("playerForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("pName").value.trim();
+    if(!name){ return; }
+    const newId = uid();
+    const join = Number(data.settings?.join) || 0;
+    const monthly = Number(data.settings?.monthly) || 0;
+    const months = parseInt($("pMonths").value, 10) || 0;
+    data.receiptSeq = (data.receiptSeq || 0) + 1;
+    data.players.push({
+      id: newId,
+      receiptNo: data.receiptSeq,
+      natId: $("pNatId").value.trim(),
+      address: $("pAddress").value.trim(),
+      fees: { join, monthly, months, total: join + monthly * months },
+      name,
+      role: $("pRole").value,
+      group: $("pGroup").value,
+      birth: $("pBirth").value,
+      phone: $("pPhone").value.trim(),
+      kit: { shirt: $("kShirt").value, shorts: $("kShorts").value, socks: $("kSocks").value },
+      delivered: $("pDelivered").checked,
+      startMonth: $("pMonth").value,
+      endMonth: $("pMonthTo").value || $("pMonth").value,
+      joinPaid: $("pPaid").checked,
+      payments: $("pPaid").checked ? monthsRange($("pMonth").value, $("pMonthTo").value || $("pMonth").value) : {}
+    });
+    save();
+    $("pMsg").textContent = `تم تسجيل ${name} في مسار ${$("pGroup").value}.`;
+    e.target.reset(); $("playerForm2").reset();
+    $("kShirt").value = "10-12"; $("kShorts").value = "10-12"; $("kSocks").value = "10-12";
+    $("pMonth").value = new Date().toISOString().slice(0,7);
+    $("pMonthTo").value = "";
+    render();
+    showReceipt(newId);
+  });
+
+  // نافذة التأكيد داخل الصفحة
+  let pendingConfirm = null;
+  function askConfirm(message, onYes){
+    $("confirmText").textContent = message;
+    pendingConfirm = onYes;
+    $("confirmModal").style.display = "block";
+  }
+  $("confirmYes").addEventListener("click", () => {
+    const fn = pendingConfirm;
+    pendingConfirm = null;
+    $("confirmModal").style.display = "none";
+    if(fn) fn();
+  });
+  $("confirmNo").addEventListener("click", () => {
+    pendingConfirm = null;
+    $("confirmModal").style.display = "none";
+  });
+
+  // كل الأشهر داخل الفترة من "from" إلى "to" كمؤدَّاة
+  function monthsRange(from, to){
+    const out = {};
+    if(!from) return out;
+    const toM = to || from;
+    let [y, m] = from.split("-").map(Number);
+    const [ty, tm] = toM.split("-").map(Number);
+    let guard = 0;
+    while((y < ty || (y === ty && m <= tm)) && guard < 60){
+      out[y + "-" + String(m).padStart(2, "0")] = true;
+      m++; if(m > 12){ m = 1; y++; }
+      guard++;
+    }
+    if(!Object.keys(out).length) out[from] = true;
+    return out;
+  }
+
+  // وصل التسجيل
+  function receiptText(p){
+    const f = p.fees || {join:0, monthly:0, months:0, total:0};
+    return [
+      "نادي أصدقاء الشلالات لكرة القدم",
+      "وصل تسجيل رقم: " + (p.receiptNo || "-"),
+      "التاريخ: " + new Date().toISOString().slice(0,10),
+      "اسم اللاعب: " + p.name,
+      "الدور: " + p.role + " | المسار: " + (p.group || "-"),
+      "رقم البطاقة (ولي الأمر): " + (p.natId || "-"),
+      "العنوان: " + (p.address || "-"),
+      "المجموع: " + f.total
+    ].join("\n");
+  }
+
+  let currentReceipt = null;
+  function showReceipt(id){
+    const p = data.players.find(x => x.id === id);
+    if(!p) return;
+    const f = p.fees || {join:0, monthly:0, months:0, total:0};
+    currentReceipt = p;
+    $("receiptBox").innerHTML = `
+      <div style="text-align:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:12px">
+        <h2 style="margin:0;color:var(--green-d)">نادي أصدقاء الشلالات لكرة القدم</h2>
+        <div style="color:var(--muted)">وصل تسجيل</div>
+      </div>
+      <table style="font-size:.95rem">
+        <tr><td class="name"><b>رقم الوصل</b></td><td>${esc(p.receiptNo || "-")}</td></tr>
+        <tr><td class="name"><b>التاريخ</b></td><td>${new Date().toISOString().slice(0,10)}</td></tr>
+        <tr><td class="name"><b>اسم اللاعب</b></td><td>${esc(p.name)}</td></tr>
+        <tr><td class="name"><b>الدور / المسار</b></td><td>${esc(p.role)} / ${esc(p.group || "-")}</td></tr>
+        <tr><td class="name"><b>شهر الاشتراك</b></td><td>${esc(p.startMonth || "-")}${p.endMonth && p.endMonth !== p.startMonth ? " إلى " + esc(p.endMonth) : ""}</td></tr>
+        <tr><td class="name"><b>رقم البطاقة (ولي الأمر)</b></td><td>${esc(p.natId || "-")}</td></tr>
+        <tr><td class="name"><b>العنوان</b></td><td>${esc(p.address || "-")}</td></tr>
+        <tr><td class="name"><b>المجموع</b></td><td><b>${f.total}</b></td></tr>
+      </table>
+      <div style="display:flex;justify-content:space-between;margin-top:30px;color:var(--muted)">
+        <span>توقيع الإدارة: ____________</span><span>توقيع ولي الأمر: ____________</span>
+      </div>
+      <div class="noprint" style="display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+        <button class="btn" id="copyReceipt">نسخ نص الوصل</button>
+        <button class="btn ghost" id="closeReceipt">إغلاق</button>
+      </div>
+      <div class="msg noprint" id="rMsg"></div>`;
+    $("receiptModal").style.display = "block";
+  }
+
+  $("receiptModal").addEventListener("click", e => {
+    if(e.target.id === "receiptModal" || e.target.closest("#closeReceipt")) { $("receiptModal").style.display = "none"; return; }
+    if(e.target.closest("#copyReceipt") && currentReceipt){
+      const text = receiptText(currentReceipt);
+      const done = () => { $("rMsg").textContent = "تم نسخ نص الوصل."; };
+      const fail = () => { $("rMsg").textContent = "تعذر النسخ تلقائياً، انسخ النص من الوصل يدوياً."; };
+      try { navigator.clipboard.writeText(text).then(done, fail); } catch(err){ fail(); }
+    }
+  });
+
+  function renderPlayers(){
+    const month = $("payMonth").value;
+    const status = $("payStatus").value;
+    const list = data.players.filter(p =>
+      (playerFilter === "الكل" || p.group === playerFilter) &&
+      (!($("pSearch") && $("pSearch").value.trim()) || p.name.includes($("pSearch").value.trim())) &&
+      (status === "all" || (status === "paid") === !!(p.payments && p.payments[month]))
+    );
+    $("playerRows").innerHTML = list.length ? list.map(p => `
+      <tr>
+        <td class="name">${esc(p.name)}</td>
+        <td><span class="badge grp">${esc(p.group || "-")}</span></td>
+        <td><span class="badge ${p.role === "حارس مرمى" ? "G" : "N"}">${esc(p.role)}</span></td>
+        <td>${esc(p.phone || "-")}</td>
+        <td>${esc(p.kit?.shirt || "-")}</td>
+        <td>${esc(p.kit?.shorts || "-")}</td>
+        <td>${esc(p.kit?.socks || "-")}</td>
+        <td><b>${p.fees ? p.fees.total : "-"}</b></td>
+        <td><button class="btn small" data-pay="${p.id}" style="${p.payments && p.payments[month] ? 'background:#e3f4ea;color:#155a38' : 'background:#fbeae8;color:#c0392b'}">${p.payments && p.payments[month] ? 'مؤدٍ' : 'غير مؤدٍ'}</button></td>
+        <td class="actions"><button class="btn ghost small" data-receipt="${p.id}">وصل</button> <button class="btn danger small" data-del="${p.id}">حذف</button></td>
+      </tr>`).join("")
+      : '<tr><td colspan="10" class="empty">لا يوجد لاعبون مطابقون للفلتر</td></tr>';
+  }
+
+  function renderKit(){
+    const list = data.players.filter(p => kitFilter === "الكل" || p.group === kitFilter);
+    $("kitRows").innerHTML = list.length ? list.map(p => `
+      <tr>
+        <td class="name">${esc(p.name)}</td>
+        <td class="actions"><button class="btn ghost small" data-toggle="${p.id}">${p.delivered ? "إلغاء التسليم" : "تم التسليم"}</button></td>
+        <td><span class="badge ${p.delivered ? "G" : "N"}">${p.delivered ? "تم التسليم" : "بانتظار التسليم"}</span></td>
+        <td><span class="badge grp">${esc(p.group || "-")}</span></td>
+        <td>${esc(p.kit?.shirt || "-")}</td>
+        <td>${esc(p.kit?.shorts || "-")}</td>
+        <td>${esc(p.kit?.socks || "-")}</td>
+      </tr>`).join("")
+      : '<tr><td colspan="7" class="empty">لا يوجد لاعبون</td></tr>';
+
+    // ملخص المقاسات لكل مسار
+    $("kitSummary").innerHTML = GROUPS.map(g => {
+      const ps = data.players.filter(p => p.group === g);
+      const count = key => SIZES.map(s => {
+        const n = ps.filter(p => p.kit?.[key] === s).length;
+        return n ? `${s}: ${n}` : null;
+      }).filter(Boolean).join("، ") || "—";
+      return `<div class="gcard">
+        <h4>مسار ${g} (${ps.length} لاعب)</h4>
+        <div>قمصان: ${count("shirt")}</div>
+        <div>شورتات: ${count("shorts")}</div>
+        <div>جوارب: ${count("socks")}</div>
+      </div>`;
+    }).join("");
+  }
+
+  // المباريات
+  $("matchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    data.matches.push({
+      id: uid(),
+      group: $("mGroup").value,
+      date: $("mDate").value,
+      time: $("mTime").value,
+      venue: $("mVenue").value.trim(),
+      squad: [...document.querySelectorAll('input[name="mSquadPick"]:checked')].map(x => x.value),
+      opp: $("mOpp").value.trim(),
+      us: parseInt($("mUs").value,10),
+      them: parseInt($("mThem").value,10),
+      place: $("mPlace").value
+    });
+    data.matches.sort((a,b) => (a.date < b.date ? 1 : -1));
+    save(); e.target.reset(); render();
+  });
+
+  function renderMatches(){
+    $("matchRows").innerHTML = data.matches.length ? data.matches.map(m => {
+      const r = resultOf(m);
+      return `<tr>
+        <td><span class="badge grp">${esc(m.group || "-")}</span></td>
+        <td>${esc(m.date)} ${esc(m.time || "")}</td>
+        <td class="name">${esc(m.opp)}</td>
+        <td><b>${m.us} - ${m.them}</b></td>
+        <td>${m.place === "home" ? "ملعبنا" : "ملعب المنافس"}${m.venue ? " - " + esc(m.venue) : ""}</td>
+        <td><span class="badge ${r}">${resultText[r]}</span></td>
+        <td style="text-align:right;font-size:.85rem">${(() => {
+          const names = (m.squad || []).map(id => (data.players.find(p => p.id === id) || {}).name).filter(Boolean);
+          return names.length ? names.map(esc).join("، ") : "-";
+        })()}</td>
+        <td class="actions"><button class="btn danger small" data-del-match="${m.id}">حذف</button></td>
+      </tr>`;
+    }).join("") : '<tr><td colspan="8" class="empty">لم تُسجَّل مباريات بعد</td></tr>';
+  }
+
+  // الترتيب
+  let tableGroup = "U11";
+  document.querySelectorAll("#tableFilterTabs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#tableFilterTabs button").forEach(x => x.classList.toggle("active", x === b));
+    tableGroup = b.dataset.f; render();
+  }));
+
+  function computeTable(group = tableGroup){
+    const teams = {};
+    const ensure = n => (teams[n] ||= {name:n,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
+    ensure("الشلالات");
+    data.matches.filter(m => m.group === group).forEach(m => {
+      const us = ensure("الشلالات"), them = ensure(m.opp);
+      us.p++; them.p++;
+      us.gf += m.us; us.ga += m.them; them.gf += m.them; them.ga += m.us;
+      const r = resultOf(m);
+      if(r === "W"){ us.w++; us.pts += 3; them.l++; }
+      else if(r === "D"){ us.d++; them.d++; us.pts++; them.pts++; }
+      else { us.l++; them.w++; them.pts += 3; }
+    });
+    return Object.values(teams).sort((a,b) => b.pts-a.pts || (b.gf-b.ga)-(a.gf-a.ga) || b.gf-a.gf);
+  }
+
+  function renderTable(){
+    $("tableRows").innerHTML = computeTable().map((t,i) => `
+      <tr class="${t.name === "الشلالات" ? "pos" : ""}">
+        <td>${i+1}</td><td class="name">${esc(t.name)}</td>
+        <td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
+        <td>${t.gf}</td><td>${t.ga}</td><td>${t.gf-t.ga}</td><td><b>${t.pts}</b></td>
+      </tr>`).join("");
+  }
+
+  function renderHome(){
+    const cnt = g => data.players.filter(p => p.group === g).length;
+    $("s-players").textContent = data.players.length;
+    $("s-u11").textContent = cnt("U11");
+    $("s-u13").textContent = cnt("U13");
+    $("s-u15").textContent = cnt("U15");
+    $("s-kit").textContent = data.players.filter(p => p.delivered).length;
+    $("s-points").textContent = data.matches.length;
+    const recent = data.matches.slice(0,5);
+    $("recent").innerHTML = recent.length ? recent.map(m => `
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)">
+        <span>${esc(m.date)} — ضد ${esc(m.opp)}</span><b>${m.us} - ${m.them}</b></div>`).join("")
+      : '<div class="empty">لا توجد مباريات بعد</div>';
+  }
+
+  // الإحصائيات
+  let statFilter = "الكل";
+  bindFilter("statFilterTabs", v => statFilter = v);
+
+  $("sMatch").addEventListener("change", () => renderStatPlayerOptions());
+
+  $("statForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const matchId = $("sMatch").value, playerId = $("sPlayer").value;
+    if(!matchId || !playerId){ $("sMsg").textContent = "اختر مباراة ولاعباً أولاً."; return; }
+    const rec = {
+      id: uid(), matchId, playerId,
+      goals: parseInt($("sGoals").value,10) || 0,
+      assists: parseInt($("sAssists").value,10) || 0,
+      saves: parseInt($("sSaves").value,10) || 0,
+      yellow: parseInt($("sYellow").value,10) || 0,
+      red: parseInt($("sRed").value,10) || 0
+    };
+    data.stats = data.stats.filter(s => !(s.matchId === matchId && s.playerId === playerId));
+    data.stats.push(rec);
+    const p = data.players.find(x => x.id === playerId);
+    $("sMsg").textContent = `تم حفظ إحصائيات ${p ? p.name : ""}.`;
+    ["sGoals","sAssists","sSaves","sYellow","sRed"].forEach(id => $(id).value = 0);
+    save(); render();
+  });
+
+  function renderStatPlayerOptions(){
+    const matchSel = $("sMatch"), playerSel = $("sPlayer");
+    const prevMatch = matchSel.value, prevPlayer = playerSel.value;
+    matchSel.innerHTML = data.matches.length
+      ? data.matches.map(m => `<option value="${esc(m.id)}">${esc(m.group || "-")} | ${esc(m.date)} ضد ${esc(m.opp)}</option>`).join("")
+      : '<option value="">أضف مباراة أولاً</option>';
+    if(prevMatch && data.matches.some(m => m.id === prevMatch)) matchSel.value = prevMatch;
+    const match = data.matches.find(m => m.id === matchSel.value);
+    const squadIds = match && Array.isArray(match.squad) && match.squad.length ? match.squad : null;
+    const list = squadIds
+      ? data.players.filter(p => squadIds.includes(p.id))
+      : data.players.filter(p => !match || !match.group || p.group === match.group);
+    playerSel.innerHTML = list.length
+      ? list.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.group || "-")})</option>`).join("")
+      : '<option value="">لا يوجد لاعبون في هذه الفئة</option>';
+    if(prevPlayer && list.some(p => p.id === prevPlayer)) playerSel.value = prevPlayer;
+  }
+
+  function renderStats(){
+    renderStatPlayerOptions();
+    const players = data.players.filter(p => statFilter === "الكل" || p.group === statFilter);
+    const rows = players.map(p => {
+      const recs = data.stats.filter(s => s.playerId === p.id);
+      const sum = k => recs.reduce((t,s) => t + (s[k]||0), 0);
+      return { p, apps: recs.length, goals: sum("goals"), assists: sum("assists"), saves: sum("saves"), yellow: sum("yellow"), red: sum("red") };
+    }).sort((a,b) => b.goals - a.goals || b.saves - a.saves || b.assists - a.assists);
+    $("statRows").innerHTML = rows.length ? rows.map((r,i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td class="name">${esc(r.p.name)}</td>
+        <td><span class="badge grp">${esc(r.p.group || "-")}</span></td>
+        <td><span class="badge ${r.p.role === "حارس مرمى" ? "G" : "N"}">${esc(r.p.role)}</span></td>
+        <td>${r.apps}</td><td><b>${r.goals}</b></td><td>${r.assists}</td><td><b>${r.saves}</b></td><td>${r.yellow}</td><td>${r.red}</td>
+      </tr>`).join("")
+      : '<tr><td colspan="10" class="empty">لا توجد إحصائيات بعد</td></tr>';
+
+    const log = data.stats.slice().reverse();
+    $("statLog").innerHTML = log.length ? log.map(s => {
+      const m = data.matches.find(x => x.id === s.matchId);
+      const p = data.players.find(x => x.id === s.playerId);
+      return `<tr>
+        <td class="name">${m ? esc(m.group + " | " + m.date + " ضد " + m.opp) : "-"}</td>
+        <td class="name">${p ? esc(p.name) : "-"}</td>
+        <td>${s.goals}</td><td>${s.assists}</td><td>${s.saves}</td><td>${s.yellow}</td><td>${s.red}</td>
+        <td class="actions"><button class="btn danger small" data-del-stat="${s.id}">حذف</button></td>
+      </tr>`;
+    }).join("") : '<tr><td colspan="8" class="empty">لا يوجد سجل بعد</td></tr>';
+  }
+
+  // السبورة التكتيكية
+  const BOARD_COL = {attack:"#c0392b", defense:"#2e6fd1", keeper:"#d4a017", opp:"#6b776f"};
+  const PITCH = `
+    <rect x="0" y="0" width="680" height="440" rx="8" fill="#3c9a5f"/>
+    ${[0,1,2,3,4,5].map(i => `<rect x="${i*680/6}" y="0" width="${680/6}" height="440" fill="${i%2 ? '#ffffff14' : 'none'}"/>`).join("")}
+    <g fill="none" stroke="#fff" stroke-width="2" opacity=".9">
+      <rect x="15" y="15" width="650" height="410"/>
+      <line x1="340" y1="15" x2="340" y2="425"/>
+      <circle cx="340" cy="220" r="50"/>
+      <rect x="15" y="110" width="110" height="220"/>
+      <rect x="555" y="110" width="110" height="220"/>
+      <rect x="15" y="170" width="40" height="100"/>
+      <rect x="625" y="170" width="40" height="100"/>
+      <rect x="5" y="190" width="10" height="60"/>
+      <rect x="665" y="190" width="10" height="60"/>
+    </g>
+    <circle cx="340" cy="220" r="3" fill="#fff"/>`;
+
+  const FORMS = {
+    "442": [["keeper",45,220],["defense",150,90],["defense",150,170],["defense",150,270],["defense",150,350],
+            ["attack",290,80],["attack",290,170],["attack",290,270],["attack",290,360],
+            ["attack",460,170],["attack",460,270]],
+    "433": [["keeper",45,220],["defense",150,90],["defense",150,170],["defense",150,270],["defense",150,350],
+            ["attack",300,140],["attack",280,220],["attack",300,300],
+            ["attack",470,90],["attack",480,220],["attack",470,350]],
+    "352": [["keeper",45,220],["defense",150,130],["defense",150,220],["defense",150,310],
+            ["attack",290,60],["attack",300,160],["attack",280,220],["attack",300,280],["attack",290,380],
+            ["attack",460,170],["attack",460,270]]
+  };
+
+  let markers = [];
+  let selectedId = null, dragId = null;
+  const svg = $("pitch");
+  const bMsg = () => $("bMsg");
+
+  function renderBoard(){
+    svg.innerHTML = PITCH + markers.map(m => `
+      <g data-id="${m.id}" transform="translate(${m.x},${m.y})" style="cursor:grab">
+        <circle r="17" fill="${BOARD_COL[m.type]}" stroke="${m.id === selectedId ? '#fff' : '#00000044'}" stroke-width="${m.id === selectedId ? 4 : 2}"/>
+        <text text-anchor="middle" dy="5" font-size="13" font-weight="700" fill="#fff" style="pointer-events:none">${esc(m.label)}</text>
+      </g>`).join("");
+  }
+
+  const toSvg = e => {
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  };
+
+  svg.addEventListener("pointerdown", e => {
+    const g = e.target.closest("g[data-id]");
+    if(!g){ selectedId = null; renderBoard(); return; }
+    dragId = g.dataset.id; selectedId = dragId;
+    svg.setPointerCapture(e.pointerId);
+    renderBoard();
+  });
+  svg.addEventListener("pointermove", e => {
+    if(!dragId) return;
+    const m = markers.find(x => x.id === dragId);
+    if(!m) return;
+    const p = toSvg(e);
+    m.x = Math.max(18, Math.min(662, p.x));
+    m.y = Math.max(18, Math.min(422, p.y));
+    renderBoard();
+  });
+  const endDrag = () => { dragId = null; };
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+
+  document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => {
+    markers.push({ id: uid(), type: b.dataset.add, x: 340, y: 220, label: String(markers.length + 1) });
+    renderBoard();
+  }));
+
+  document.querySelectorAll("#formations button").forEach(b => b.addEventListener("click", () => {
+    const key = b.dataset.form;
+    markers = key === "clear" ? [] : FORMS[key].map(([type,x,y], i) => ({ id: uid(), type, x, y, label: String(i + 1) }));
+    selectedId = null; renderBoard();
+  }));
+
+  $("delSel").addEventListener("click", () => {
+    if(!selectedId){ bMsg().textContent = "انقر على دائرة أولاً لتحديدها."; return; }
+    markers = markers.filter(m => m.id !== selectedId);
+    selectedId = null; bMsg().textContent = ""; renderBoard();
+  });
+
+  $("saveTac").addEventListener("click", () => {
+    if(!markers.length){ bMsg().textContent = "أضف لاعبين أولاً ثم احفظ التكتيك."; return; }
+    const name = $("tacName").value.trim() || "تكتيك بدون اسم";
+    data.tactics.push({ id: uid(), name, markers: markers.map(m => ({...m})) });
+    save(); $("tacName").value = "";
+    bMsg().textContent = `تم حفظ "${name}".`;
+    renderTactics();
+  });
+
+  function renderTactics(){
+    $("tacList").innerHTML = data.tactics.length ? data.tactics.slice().reverse().map(t => `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)">
+        <span><b>${esc(t.name)}</b> <span style="color:var(--muted)">(${t.markers.length} دائرة)</span></span>
+        <span class="actions">
+          <button class="btn ghost small" data-load-tac="${t.id}">تحميل</button>
+          <button class="btn danger small" data-del-tac="${t.id}">حذف</button>
+        </span>
+      </div>`).join("")
+      : '<div class="empty">لا توجد تكتيكات محفوظة بعد</div>';
+  }
+
+  document.addEventListener("click", e => {
+    const lt = e.target.closest("[data-load-tac]");
+    if(lt){
+      const t = data.tactics.find(x => x.id === lt.dataset.loadTac);
+      if(t){ markers = t.markers.map(m => ({...m})); selectedId = null; renderBoard(); bMsg().textContent = `تم تحميل "${t.name}".`; }
+    }
+    const dt = e.target.closest("[data-del-tac]");
+    if(dt){
+      const id = dt.dataset.delTac;
+      askConfirm("حذف هذا التكتيك؟", () => { data.tactics = data.tactics.filter(x => x.id !== id); save(); renderTactics(); });
+    }
+  });
+
+  renderBoard();
+
+  // التدريبات والحصص
+  function renderPicker(){ $("drillPicker").innerHTML = Object.keys(ROLE_LABEL).map(r =>
+    `<h3>${ROLE_LABEL[r]}</h3>` +
+    DRILLS.filter(d => d.role === r).map(d => `
+      <label style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer">
+        <input type="checkbox" name="drill" value="${d.id}" style="width:auto;margin-top:4px">
+        <span><b>${esc(d.name)}</b> (${d.minutes} د) — ${esc(d.desc)}</span>
+      </label>`).join("")
+  ).join(""); }
+  renderPicker();
+
+  $("drillForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("dName").value.trim();
+    const minutes = parseInt($("dMin").value, 10);
+    if(!name || !(minutes > 0)){ $("dMsg").textContent = "أدخل اسم التدريب ومدة صحيحة."; return; }
+    const drill = { id: "c" + uid(), role: $("dRole").value, minutes, name, desc: $("dDesc").value.trim() || "تدريب مخصص" };
+    data.customDrills.push(drill);
+    DRILLS.push(drill);
+    save();
+    $("dMsg").textContent = `تمت إضافة "${name}" إلى مكتبة التدريبات.`;
+    e.target.reset(); $("dMin").value = 10;
+    renderPicker();
+  });
+
+  $("sessionForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const ids = [...document.querySelectorAll('input[name="drill"]:checked')].map(x => x.value);
+    if(!$("tDate").value){ $("tMsg").textContent = "اختر تاريخ الحصة."; return; }
+    if(!ids.length){ $("tMsg").textContent = "اختر تدريباً واحداً على الأقل."; return; }
+    data.sessions.push({
+      id: uid(),
+      group: $("tGroup").value,
+      date: $("tDate").value,
+      title: $("tTitle").value.trim() || "حصة تدريبية",
+      drills: ids
+    });
+    data.sessions.sort((a,b) => (a.date < b.date ? 1 : -1));
+    save();
+    document.querySelectorAll('input[name="drill"]').forEach(x => x.checked = false);
+    $("tTitle").value = "";
+    $("tMsg").textContent = "تم حفظ الحصة.";
+    render();
+  });
+
+  function renderTraining(){
+    const list = data.sessions;
+    $("sessionList").innerHTML = list.length ? list.map(s => {
+      const items = s.drills.map(drillById).filter(Boolean);
+      const total = items.reduce((t,d) => t + d.minutes, 0);
+      return `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#fbfcfb">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <b>${esc(s.title)}</b>
+          <span><span class="badge grp">${esc(s.group)}</span> ${esc(s.date)} — ${total} دقيقة</span>
+        </div>
+        <ul style="margin:8px 0;padding-right:18px">
+          ${items.map(d => `<li>${esc(d.name)} (${d.minutes} د) — <span style="color:var(--muted)">${esc(ROLE_LABEL[d.role])}</span></li>`).join("")}
+        </ul>
+        <button class="btn danger small" data-del-session="${s.id}">حذف الحصة</button>
+      </div>`;
+    }).join("") : '<div class="empty">لا توجد حصص مخططة بعد</div>';
+  }
+
+  // أحداث الحذف والتسليم
+  document.addEventListener("click", e => {
+    const dsess = e.target.closest("[data-del-session]");
+    if(dsess){
+      const id = dsess.dataset.delSession;
+      askConfirm("حذف هذه الحصة؟", () => { data.sessions = data.sessions.filter(s => s.id !== id); save(); render(); });
+    }
+    const pay = e.target.closest("[data-pay]");
+    if(pay){
+      const p = data.players.find(x => x.id === pay.dataset.pay);
+      const m = $("payMonth").value;
+      if(p && m){
+        const willPay = !(p.payments && p.payments[m]);
+        const msg = willPay
+          ? `تأكيد تسجيل دفع ${p.name} لشهر ${m}؟`
+          : `تأكيد إلغاء دفع ${p.name} لشهر ${m}؟`;
+        askConfirm(msg, () => { p.payments = p.payments || {}; p.payments[m] = willPay; save(); render(); });
+      }
+      return;
+    }
+    const rc = e.target.closest("[data-receipt]");
+    if(rc){ showReceipt(rc.dataset.receipt); return; }
+    const del = e.target.closest("[data-del]");
+    if(del){
+      const id = del.dataset.del;
+      askConfirm("حذف هذا اللاعب وكل إحصائياته؟", () => { data.players = data.players.filter(x => x.id !== id); data.stats = data.stats.filter(s => s.playerId !== id); save(); render(); });
+    }
+    const ds = e.target.closest("[data-del-stat]");
+    if(ds){
+      const id = ds.dataset.delStat;
+      askConfirm("حذف هذا الإدخال؟", () => { data.stats = data.stats.filter(s => s.id !== id); save(); render(); });
+    }
+    const tog = e.target.closest("[data-toggle]");
+    if(tog){ const p = data.players.find(x => x.id === tog.dataset.toggle); if(p){ p.delivered = !p.delivered; save(); render(); } }
+    const dm = e.target.closest("[data-del-match]");
+    if(dm){
+      const id = dm.dataset.delMatch;
+      askConfirm("حذف هذه المباراة وإحصائياتها؟", () => { data.matches = data.matches.filter(x => x.id !== id); data.stats = data.stats.filter(s => s.matchId !== id); save(); render(); });
+    }
+  });
+
+  // قائمة المستدعين داخل تسجيل المباراة
+  const mSquadBox = document.createElement("div");
+  mSquadBox.innerHTML = `<h3 style="margin:14px 0 4px;font-size:1rem;color:var(--green-d)">المستدعون لهذه المباراة</h3>
+    <div class="hint" id="mSquadCount"></div>
+    <div class="row" style="margin:8px 0">
+      <div class="field"><select id="mSqGroup"><option value="الكل">كل الفئات</option><option>U11</option><option>U13</option><option>U15</option></select></div>
+      <div class="field"><input id="mSqSearch" placeholder="بحث بالاسم"></div>
+    </div>
+    <div id="mSquadList"></div>`;
+  $("matchForm").after(mSquadBox);
+
+  // فلترة قوائم اللاعبين: الفئة بجانب الاسم، وفلتر حسب الفئة، وبحث بالاسم
+  function decorateList(el){
+    el.querySelectorAll("label").forEach(l => {
+      const inp = l.querySelector('input[type="checkbox"]');
+      if(!inp) return;
+      const p = data.players.find(x => x.id === inp.value);
+      if(!p) return;
+      l.dataset.grp = p.group || "";
+      l.dataset.nm = p.name;
+      if(!l.querySelector(".gbadge")){
+        const b = document.createElement("span");
+        b.className = "badge grp gbadge";
+        b.textContent = p.group || "-";
+        l.appendChild(b);
+      }
+    });
+  }
+  function filterRows(el, g, q){
+    el.querySelectorAll("label[data-nm]").forEach(l => {
+      const okG = g === "الكل" || l.dataset.grp === g;
+      const okQ = !q || l.dataset.nm.includes(q);
+      l.style.display = okG && okQ ? "" : "none";
+    });
+  }
+  function applyAllListFilters(){
+    [["mSquadList","mSqGroup","mSqSearch"],["qList","qGroup","qSearch"],["attList","attGroup","attSearch"]].forEach(([l,g,s]) => {
+      const el = $(l), gc = $(g), sc = $(s);
+      if(!el || !gc || !sc) return;
+      decorateList(el);
+      filterRows(el, gc.value, sc.value.trim());
+    });
+  }
+  ["mSqGroup","mSqSearch","qGroup","qSearch","attGroup","attSearch"].forEach(id => {
+    const el = $(id);
+    if(el) el.addEventListener(el.tagName === "SELECT" ? "change" : "input", applyAllListFilters);
+  });
+  $("pSearch").addEventListener("input", () => renderPlayers());
+
+  function renderMatchSquad(){
+    const g = $("mGroup").value;
+    const players = data.players.slice().sort((a,b) => (a.group === g ? 0 : 1) - (b.group === g ? 0 : 1));
+    $("mSquadList").innerHTML = players.length
+      ? players.map(p => `<label style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer">
+          <input type="checkbox" name="mSquadPick" value="${esc(p.id)}" style="width:auto">
+          <span>${esc(p.name)}</span>
+          <span class="badge ${p.role === "حارس مرمى" ? "G" : "N"}">${esc(p.role)}</span>
+        </label>`).join("")
+      : '<div class="empty">لا يوجد لاعبون في فئة ' + esc(g) + ' بعد</div>';
+    updateSquadCount();
+  }
+  function updateSquadCount(){
+    const all = document.querySelectorAll('input[name="mSquadPick"]').length;
+    const chosen = document.querySelectorAll('input[name="mSquadPick"]:checked').length;
+    $("mSquadCount").textContent = `تم اختيار ${chosen} من ${all} لاعباً`;
+  }
+  $("mSquadList").addEventListener("change", updateSquadCount);
+  $("mGroup").addEventListener("change", () => renderMatchSquad());
+
+  // المستدعون
+  function renderSquad(){
+    const sel = $("qMatch");
+    const prev = sel.value;
+    sel.innerHTML = data.matches.length
+      ? data.matches.map(m => `<option value="${esc(m.id)}">${esc(m.group || "-")} | ${esc(m.date)} ${esc(m.time || "")} ضد ${esc(m.opp)}</option>`).join("")
+      : '<option value="">أضف مباراة أولاً</option>';
+    if(prev && data.matches.some(m => m.id === prev)) sel.value = prev;
+    const m = data.matches.find(x => x.id === sel.value);
+    if(!m){ $("qList").innerHTML = ""; $("qInfo").textContent = ""; return; }
+    const players = data.players.slice().sort((a,b) => (a.group === m.group ? 0 : 1) - (b.group === m.group ? 0 : 1));
+    const squad = new Set(m.squad || []);
+    $("qInfo").textContent = `المكان: ${m.venue || "-"} | الوقت: ${m.time || "-"} | المستدعون: ${players.filter(p => squad.has(p.id)).length} من ${players.length}`;
+    $("qList").innerHTML = players.length
+      ? players.map(p => `<label style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer">
+          <input type="checkbox" name="squad" value="${esc(p.id)}" ${squad.has(p.id) ? "checked" : ""} style="width:auto">
+          <span>${esc(p.name)}</span>
+          <span class="badge ${p.role === "حارس مرمى" ? "G" : "N"}">${esc(p.role)}</span>
+        </label>`).join("")
+      : '<div class="empty">لا يوجد لاعبون في فئة هذه المباراة</div>';
+  }
+  $("qMatch").addEventListener("change", () => renderSquad());
+  $("qSave").addEventListener("click", () => {
+    const m = data.matches.find(x => x.id === $("qMatch").value);
+    if(!m) return;
+    m.squad = [...document.querySelectorAll('input[name="squad"]:checked')].map(x => x.value);
+    save();
+    $("qMsg").textContent = `تم حفظ ${m.squad.length} لاعب مستدعى لهذه المباراة.`;
+    render();
+  });
+  $("qAll").addEventListener("click", () => document.querySelectorAll('input[name="squad"]').forEach(x => x.checked = true));
+  $("qNone").addEventListener("click", () => document.querySelectorAll('input[name="squad"]').forEach(x => x.checked = false));
+
+  // الحضور
+  function attItemsFor(type){ return type === "match" ? data.matches : data.sessions; }
+  function attLabel(type, o){
+    return type === "match"
+      ? `${o.group || "-"} | ${o.date} ${o.time || ""} ضد ${o.opp}`
+      : `${o.group} | ${o.date} | ${o.title}`;
+  }
+  // اللاعبون المعنيون بالعنصر: المستدعون للمباراة (إن وُجدوا) أو كل الفئة
+  function attPlayers(type, o){
+    if(type === "match"){
+      const sq = Array.isArray(o.squad) && o.squad.length ? o.squad : null;
+      return sq ? data.players.filter(p => sq.includes(p.id)) : data.players.filter(p => p.group === o.group);
+    }
+    return data.players.filter(p => p.group === o.group);
+  }
+
+  function renderAttItems(){
+    const sel = $("attItem");
+    const type = $("attType").value;
+    const prev = sel.value;
+    const items = attItemsFor(type);
+    sel.innerHTML = items.length
+      ? items.map(o => `<option value="${esc(o.id)}">${esc(attLabel(type, o))}</option>`).join("")
+      : '<option value="">لا توجد عناصر بعد</option>';
+    if(prev && items.some(o => o.id === prev)) sel.value = prev;
+    renderAttList();
+  }
+
+  function renderAttList(){
+    const type = $("attType").value;
+    const o = attItemsFor(type).find(x => x.id === $("attItem").value);
+    if(!o){ $("attList").innerHTML = ""; $("attInfo").textContent = ""; return; }
+    const players = attPlayers(type, o);
+    const att = o.attendance || {};
+    $("attInfo").textContent = `الحاضرون: ${players.filter(p => att[p.id]).length} من ${players.length}`;
+    $("attList").innerHTML = players.length
+      ? players.map(p => `<label style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer">
+          <input type="checkbox" name="att" value="${esc(p.id)}" ${att[p.id] ? "checked" : ""} style="width:auto">
+          <span>${esc(p.name)}</span>
+          <span class="badge grp">${esc(p.group)}</span>
+        </label>`).join("")
+      : '<div class="empty">لا يوجد لاعبون في هذه الفئة</div>';
+  }
+
+  function renderAttSummary(){
+    $("attSummary").innerHTML = data.players.length
+      ? data.players.map(p => {
+          const trainings = data.sessions.filter(s => s.group === p.group);
+          const trAtt = trainings.filter(s => s.attendance && s.attendance[p.id]).length;
+          const matches = data.matches.filter(m => (Array.isArray(m.squad) && m.squad.length) ? m.squad.includes(p.id) : m.group === p.group);
+          const mAtt = matches.filter(m => m.attendance && m.attendance[p.id]).length;
+          return `<tr>
+            <td class="name">${esc(p.name)}</td>
+            <td><span class="badge grp">${esc(p.group || "-")}</span></td>
+            <td>${trAtt} / ${trainings.length}</td>
+            <td>${mAtt} / ${matches.length}</td>
+          </tr>`;
+        }).join("")
+      : '<tr><td colspan="4" class="empty">لا يوجد لاعبون بعد</td></tr>';
+  }
+
+  $("attType").addEventListener("change", () => renderAttItems());
+  $("attItem").addEventListener("change", () => renderAttList());
+  $("attAll").addEventListener("click", () => document.querySelectorAll('input[name="att"]').forEach(x => x.checked = true));
+  $("attNone").addEventListener("click", () => document.querySelectorAll('input[name="att"]').forEach(x => x.checked = false));
+  $("attSave").addEventListener("click", () => {
+    const type = $("attType").value;
+    const o = attItemsFor(type).find(x => x.id === $("attItem").value);
+    if(!o){ $("attMsg").textContent = "اختر مباراة أو حصة أولاً."; return; }
+    const checked = new Set([...document.querySelectorAll('input[name="att"]:checked')].map(x => x.value));
+    const att = {};
+    attPlayers(type, o).forEach(p => { att[p.id] = checked.has(p.id); });
+    o.attendance = att;
+    save();
+    $("attMsg").textContent = `تم حفظ الحضور (${checked.size} حاضر).`;
+    render();
+  });
+
+  // المدرب: القائمة الأولية والتنقيط
+  let coachFilter = "الكل";
+  let coachLevel = "الكل";
+  bindFilter("coachFilterTabs", v => coachFilter = v);
+  bindFilter("coachLevelTabs", v => coachLevel = v);
+
+  function renderCoach(){
+    const all = data.players.filter(p => coachFilter === "الكل" || p.group === coachFilter);
+    const list = all
+      .filter(p => coachLevel === "الكل" || p.level === coachLevel)
+      .slice()
+      .sort((a,b) => (b.coachRating || 0) - (a.coachRating || 0) || a.name.localeCompare(b.name, "ar"));
+    const cnt = L => all.filter(p => p.level === L).length;
+    $("coachInfo").textContent =
+      `القائمة الأولية: ${all.filter(p => p.shortlisted).length} من ${all.length} لاعب | تصنيف A: ${cnt("A")} | B: ${cnt("B")} | C: ${cnt("C")} | بدون تصنيف: ${all.filter(p => !p.level).length}`;
+    $("coachRows").innerHTML = list.length
+      ? list.map((p,i) => `<tr>
+          <td>${i+1}</td>
+          <td class="name">${esc(p.name)}</td>
+          <td><span class="badge grp">${esc(p.group || "-")}</span></td>
+          <td><span class="badge ${p.role === "حارس مرمى" ? "G" : "N"}">${esc(p.role)}</span></td>
+          <td><input type="number" min="0" max="10" step="0.5" value="${p.coachRating ?? ""}" data-rate="${esc(p.id)}" style="width:90px;text-align:center"></td>
+          <td>
+            <select data-level="${esc(p.id)}" style="min-width:80px">
+              <option value="" ${!p.level ? "selected" : ""}>-</option>
+              <option value="A" ${p.level === "A" ? "selected" : ""}>A</option>
+              <option value="B" ${p.level === "B" ? "selected" : ""}>B</option>
+              <option value="C" ${p.level === "C" ? "selected" : ""}>C</option>
+            </select>
+          </td>
+          <td><input type="checkbox" data-short="${esc(p.id)}" ${p.shortlisted ? "checked" : ""} style="width:auto"></td>
+          <td class="name"><input data-note="${esc(p.id)}" value="${esc(p.coachNote || "")}" placeholder="ملاحظة" style="min-width:140px"></td>
+        </tr>`).join("")
+      : '<tr><td colspan="7" class="empty">لا يوجد لاعبون في هذه الفئة</td></tr>';
+  }
+
+  $("coachRows").addEventListener("change", e => {
+    const t = e.target;
+    const p = t.dataset.rate ? data.players.find(x => x.id === t.dataset.rate)
+            : t.dataset.short ? data.players.find(x => x.id === t.dataset.short)
+            : t.tagName === "SELECT" ? data.players.find(x => x.id === t.dataset.level)
+            : t.dataset.note ? data.players.find(x => x.id === t.dataset.note)
+            : null;
+    if(!p) return;
+    if(t.dataset.rate){
+      const v = parseFloat(t.value);
+      p.coachRating = isNaN(v) ? undefined : Math.max(0, Math.min(10, v));
+      save(); render();
+    } else if(t.dataset.short){
+      p.shortlisted = t.checked;
+      save(); render();
+    } else if(t.tagName === "SELECT"){
+      p.level = t.value || undefined;
+      save(); render();
+    } else if(t.dataset.note){
+      p.coachNote = t.value.trim();
+      save();
+    }
+  });
+
+  function render(){ renderSettings(); renderPlayers(); renderKit(); renderMatches(); renderTable(); renderMatchSquad(); renderSquad(); renderStats(); renderTraining(); renderTactics(); renderAttItems(); renderAttSummary(); renderCoach(); renderHome(); applyAllListFilters(); }
+  render();
+})();
+</script>
+</body>
+</html>
