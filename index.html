@@ -121,6 +121,8 @@
             <select id="dIntensity"><option>خفيف</option><option selected>متوسط</option><option>عالٍ</option></select></div>
           <div><label>الثقة والحالة النفسية من 10</label><input type="number" id="dPsych" min="1" max="10" value="7"></div>
         </div>
+        <label>إشادة من الزملاء أو الجمهور</label>
+        <textarea id="dPraise" placeholder="ماذا قال الزملاء أو المتفرجون؟"></textarea>
         <label>ملاحظة المدرب أو الأب</label>
         <textarea id="dCoach" placeholder="ملاحظة من المدرب أو من الأب"></textarea>
         <label>ملاحظة اليوم</label>
@@ -223,6 +225,7 @@
     $("dIntensity").value = (d && d.intensity) || "متوسط";
     $("dPsych").value = (d && d.psych !== undefined) ? d.psych : 7;
     $("dCoach").value = (d && d.coach) || "";
+    $("dPraise").value = (d && d.praise) || "";
     document.querySelectorAll("#dDrills input").forEach(c => c.checked = !!(d && d.drills.includes(c.value)));
   }
 
@@ -235,7 +238,7 @@
       drills: [...document.querySelectorAll("#dDrills input:checked")].map(c => c.value),
       saves: Number($("dSaves").value) || 0, conceded: Number($("dConceded").value) || 0,
       breakfast: $("dBreakfast").value, food: $("dFood").value, water: Number($("dWater").value) || 0,
-      intensity: $("dIntensity").value, psych: Number($("dPsych").value) || 0, coach: $("dCoach").value.trim(),
+      intensity: $("dIntensity").value, psych: Number($("dPsych").value) || 0, coach: $("dCoach").value.trim(), praise: $("dPraise").value.trim(),
       note: $("dNote").value.trim()
     };
     save();
@@ -267,7 +270,7 @@
       const d = data.days[k];
       return `<tr><td>${esc(k)}</td><td>${esc(d.type)}</td><td>${d.minutes}</td><td>${d.sleep}</td><td>${d.energy}</td><td>${d.mood}</td>
         <td><button class="btn ghost small" onclick="loadDay('${esc(k)}')">تعديل</button> <button class="btn danger small" onclick="delDay('${esc(k)}')">حذف</button></td></tr>
-        ${d.drills.length || d.note ? `<tr><td colspan="7" class="note">${d.drills.map(x => `<span class="tag">${esc(x)}</span>`).join("")} ${esc(d.note)} ${d.coach ? "| المدرب: " + esc(d.coach) : ""} ${d.intensity ? "| الشدة: " + esc(d.intensity) : ""}</td></tr>` : ""}`;
+        ${d.drills.length || d.note ? `<tr><td colspan="7" class="note">${d.drills.map(x => `<span class="tag">${esc(x)}</span>`).join("")} ${esc(d.note)} ${d.coach ? "| المدرب: " + esc(d.coach) : ""} ${d.intensity ? "| الشدة: " + esc(d.intensity) : ""} ${d.praise ? "| إشادة: " + esc(d.praise) : ""}</td></tr>` : ""}`;
     }).join("")}</tbody></table>` : `<div class="empty">لا توجد أيام مسجّلة بعد</div>`;
   }
   window.loadDay = k => {
