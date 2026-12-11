@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطور براء - حارس المرمى</title>
+<style>
+  :root{--green:#1f7a4d;--green-d:#155a38;--sand:#f6f4ee;--card:#fff;--ink:#1d2a24;--muted:#6b776f;--line:#e3e7e4;--red:#c0392b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;padding:18px 16px;text-align:center}
+  header h1{margin:0;font-size:1.4rem}
+  header p{margin:2px 0 0;opacity:.85;font-size:.9rem}
+  nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+  nav button{border:0;background:none;padding:12px 14px;font-size:.95rem;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;font-family:inherit;white-space:nowrap}
+  nav button.active{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+  main{max-width:800px;margin:0 auto;padding:16px 12px 40px}
+  section{display:none}
+  section.active{display:block}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .panel h2{margin:0 0 10px;font-size:1.1rem;color:var(--green-d)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:1.6rem;color:var(--green)}
+  .stat span{color:var(--muted);font-size:.85rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+  input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;margin-bottom:8px}
+  textarea{min-height:60px}
+  .btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-size:.95rem;font-family:inherit}
+  .btn:hover{background:var(--green-d)}
+  .btn.danger{background:#fbeae8;color:var(--red)}
+  .btn.small{padding:5px 10px;font-size:.85rem}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th{color:var(--muted);font-weight:600}
+  .empty{color:var(--muted);text-align:center;padding:14px}
+  .note{color:var(--muted);font-size:.85rem}
+  .rate{display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:2px 6px;font-weight:700;color:#fff}
+  .hi{background:var(--green)} .mid{background:#d68910} .lo{background:var(--red)}
+  svg.chart{width:100%;height:auto;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">تطور براء - حارس المرمى</h1>
+  <p>متابعة المباريات والتدريبات والتقدم عبر الوقت</p>
+</header>
+<nav>
+  <button class="tab active" data-tab="home">الرئيسية</button>
+  <button class="tab" data-tab="matches">المباريات</button>
+  <button class="tab" data-tab="training">التدريبات</button>
+  <button class="tab" data-tab="progress">التطور</button>
+  <button class="tab" data-tab="profile">الملف</button>
+</nav>
+<main>
+
+  <section id="home" class="active">
+    <div class="stats">
+      <div class="stat"><b id="sMatches">0</b><span>مباراة</span></div>
+      <div class="stat"><b id="sSaves">0</b><span>تصدٍ</span></div>
+      <div class="stat"><b id="sClean">0</b><span>شباك نظيفة</span></div>
+      <div class="stat"><b id="sAvg">-</b><span>متوسط التقييم</span></div>
+    </div>
+    <div class="panel">
+      <h2>آخر تقييم</h2>
+      <div id="lastInfo" class="empty">لا توجد بيانات بعد</div>
+    </div>
+  </section>
+
+  <section id="matches">
+    <div class="panel">
+      <h2>تسجيل مباراة</h2>
+      <form id="matchForm">
+        <div class="grid">
+          <div><label>التاريخ</label><input type="date" id="mDate" required></div>
+          <div><label>الخصم</label><input id="mOpp" placeholder="اسم الفريق المنافس"></div>
+          <div><label>النتيجة (مثلاً 2-1)</label><input id="mScore" placeholder="2-1"></div>
+          <div><label>عدد التصديات</label><input type="number" id="mSaves" min="0" value="0"></div>
+          <div><label>الأهداف المستقبلة</label><input type="number" id="mConceded" min="0" value="0"></div>
+          <div><label>تقييم الأداء من 10</label><input type="number" id="mRating" min="0" max="10" step="0.5" value="7"></div>
+        </div>
+        <label>ملاحظة</label>
+        <textarea id="mNote" placeholder="ما الذي أحسن فيه؟ وما الذي يحتاج تحسيناً؟"></textarea>
+        <button class="btn" type="submit">حفظ المباراة</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>سجل المباريات</h2>
+      <div id="matchList"></div>
+    </div>
+  </section>
+
+  <section id="training">
+    <div class="panel">
+      <h2>تسجيل تدريب</h2>
+      <form id="trainForm">
+        <div class="grid">
+          <div><label>التاريخ</label><input type="date" id="tDate" required></div>
+          <div><label>المحور الرئيسي</label>
+            <select id="tFocus">
+              <option>التصدي</option>
+              <option>التوزيع بالقدم</option>
+              <option>التوزيع باليد</option>
+              <option>الخروج للكرات العرضية</option>
+              <option>ركلات الجزاء</option>
+              <option>التمركز</option>
+              <option>اللياقة والرشاقة</option>
+            </select></div>
+          <div><label>المدة (دقيقة)</label><input type="number" id="tMinutes" min="0" value="60"></div>
+          <div><label>تقييم الحصة من 10</label><input type="number" id="tRating" min="0" max="10" step="0.5" value="7"></div>
+        </div>
+        <label>ملاحظة</label>
+        <textarea id="tNote" placeholder="ماذا تدرب عليه وكيف كان أداؤه؟"></textarea>
+        <button class="btn" type="submit">حفظ التدريب</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>سجل التدريبات</h2>
+      <div id="trainList"></div>
+    </div>
+  </section>
+
+  <section id="progress">
+    <div class="panel">
+      <h2>منحنى التقييم عبر المباريات</h2>
+      <svg id="chart" class="chart" viewBox="0 0 600 260"></svg>
+      <p class="note">كل نقطة تمثل مباراة، مرتبة من الأقدم إلى الأحدث.</p>
+    </div>
+    <div class="panel">
+      <h2>المتوسط الشهري</h2>
+      <div id="monthly"></div>
+    </div>
+  </section>
+
+  <section id="profile">
+    <div class="panel">
+      <h2>ملف اللاعب</h2>
+      <form id="profileForm">
+        <div class="grid">
+          <div><label>الاسم</label><input id="pName"></div>
+          <div><label>العمر</label><input id="pAge"></div>
+          <div><label>الفريق</label><input id="pTeam"></div>
+          <div><label>اليد المفضلة</label>
+            <select id="pHand"><option>يمين</option><option>يسار</option></select></div>
+        </div>
+        <button class="btn" type="submit">حفظ</button>
+      </form>
+    </div>
+    <div class="panel">
+      <button class="btn danger small" id="resetBtn">مسح كل البيانات</button>
+      <p class="note">يحذف هذا كل المباريات والتدريبات من هذا المتصفح.</p>
+    </div>
+  </section>
+
+</main>
+<script>
+(() => {
+  const KEY = "baraa-goalkeeper-v1";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const today = () => new Date().toISOString().slice(0, 10);
+  let data = { profile: { name: "براء", age: "", team: "", hand: "يمين" }, matches: [], trainings: [] };
+  try { data = Object.assign(data, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e){}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const cls = r => r >= 7 ? "hi" : r >= 5 ? "mid" : "lo";
+  const avg = arr => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+  const fmt = v => v === null ? "-" : v.toFixed(1);
+
+  document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === btn.dataset.tab));
+    render();
+  }));
+
+  $("mDate").value = today(); $("tDate").value = today();
+
+  $("matchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    data.matches.push({
+      id: uid(), date: $("mDate").value, opp: $("mOpp").value.trim(), score: $("mScore").value.trim(),
+      saves: Number($("mSaves").value) || 0, conceded: Number($("mConceded").value) || 0,
+      rating: Number($("mRating").value) || 0, note: $("mNote").value.trim()
+    });
+    save();
+    $("mOpp").value = ""; $("mScore").value = ""; $("mNote").value = ""; $("mSaves").value = 0; $("mConceded").value = 0;
+    render();
+  });
+
+  $("trainForm").addEventListener("submit", e => {
+    e.preventDefault();
+    data.trainings.push({
+      id: uid(), date: $("tDate").value, focus: $("tFocus").value,
+      minutes: Number($("tMinutes").value) || 0, rating: Number($("tRating").value) || 0,
+      note: $("tNote").value.trim()
+    });
+    save();
+    $("tNote").value = "";
+    render();
+  });
+
+  $("profileForm").addEventListener("submit", e => {
+    e.preventDefault();
+    data.profile = { name: $("pName").value.trim(), age: $("pAge").value.trim(), team: $("pTeam").value.trim(), hand: $("pHand").value };
+    save();
+    render();
+  });
+
+  $("resetBtn").addEventListener("click", () => {
+    if(!confirm("هل تريد مسح كل المباريات والتدريبات من هذا المتصفح؟")) return;
+    data.matches = []; data.trainings = []; save(); render();
+  });
+
+  function deleteItem(list, id){
+    data[list] = data[list].filter(x => x.id !== id); save(); render();
+  }
+  window.deleteItem = deleteItem;
+
+  function renderHome(){
+    const m = data.matches;
+    $("sMatches").textContent = m.length;
+    $("sSaves").textContent = m.reduce((a, x) => a + x.saves, 0);
+    $("sClean").textContent = m.filter(x => x.conceded === 0).length;
+    $("sAvg").textContent = fmt(avg(m.map(x => x.rating)));
+    const last = [...m].sort((a, b) => b.date.localeCompare(a.date))[0];
+    $("lastInfo").innerHTML = last
+      ? `<div>${esc(last.date)} ضد ${esc(last.opp || "-")} — <span class="rate ${cls(last.rating)}">${last.rating}</span></div><p class="note">${esc(last.note || "")}</p>`
+      : "لا توجد بيانات بعد";
+  }
+
+  function renderMatches(){
+    const rows = [...data.matches].sort((a, b) => b.date.localeCompare(a.date));
+    $("matchList").innerHTML = rows.length ? `<table><thead><tr><th>التاريخ</th><th>الخصم</th><th>النتيجة</th><th>تصديات</th><th>مستقبلة</th><th>التقييم</th><th></th></tr></thead><tbody>${rows.map(x => `
+      <tr><td>${esc(x.date)}</td><td>${esc(x.opp || "-")}</td><td>${esc(x.score || "-")}</td><td>${x.saves}</td><td>${x.conceded}</td>
+      <td><span class="rate ${cls(x.rating)}">${x.rating}</span></td>
+      <td><button class="btn danger small" onclick="deleteItem('matches','${esc(x.id)}')">حذف</button></td></tr>
+      ${x.note ? `<tr><td colspan="7" class="note">${esc(x.note)}</td></tr>` : ""}`).join("")}</tbody></table>` : `<div class="empty">لم تُسجَّل مباريات بعد</div>`;
+  }
+
+  function renderTraining(){
+    const rows = [...data.trainings].sort((a, b) => b.date.localeCompare(a.date));
+    $("trainList").innerHTML = rows.length ? `<table><thead><tr><th>التاريخ</th><th>المحور</th><th>المدة</th><th>التقييم</th><th></th></tr></thead><tbody>${rows.map(x => `
+      <tr><td>${esc(x.date)}</td><td>${esc(x.focus)}</td><td>${x.minutes} د</td>
+      <td><span class="rate ${cls(x.rating)}">${x.rating}</span></td>
+      <td><button class="btn danger small" onclick="deleteItem('trainings','${esc(x.id)}')">حذف</button></td></tr>
+      ${x.note ? `<tr><td colspan="5" class="note">${esc(x.note)}</td></tr>` : ""}`).join("")}</tbody></table>` : `<div class="empty">لم تُسجَّل تدريبات بعد</div>`;
+  }
+
+  function renderProgress(){
+    const pts = [...data.matches].sort((a, b) => a.date.localeCompare(b.date));
+    const W = 600, H = 260, P = 36;
+    let svg = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+    [0, 5, 10].forEach(v => {
+      const y = H - P - (v / 10) * (H - 2 * P);
+      svg += `<line x1="${P}" x2="${W - P}" y1="${y}" y2="${y}" stroke="#e3e7e4"/><text x="${P - 6}" y="${y + 4}" font-size="12" text-anchor="end" fill="#6b776f">${v}</text>`;
+    });
+    if(pts.length){
+      const step = pts.length > 1 ? (W - 2 * P) / (pts.length - 1) : 0;
+      const coords = pts.map((p, i) => [pts.length > 1 ? P + i * step : W / 2, H - P - (p.rating / 10) * (H - 2 * P)]);
+      if(coords.length > 1) svg += `<polyline fill="none" stroke="#1f7a4d" stroke-width="3" points="${coords.map(c => c.join(",")).join(" ")}"/>`;
+      coords.forEach((c, i) => svg += `<circle cx="${c[0]}" cy="${c[1]}" r="5" fill="#1f7a4d"><title>${esc(pts[i].date)}: ${pts[i].rating}</title></circle>`);
+    } else {
+      svg += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#6b776f">سجّل مباريات لتظهر النقاط هنا</text>`;
+    }
+    $("chart").innerHTML = svg;
+
+    const months = {};
+    data.matches.forEach(m => { const k = m.date.slice(0, 7); (months[k] = months[k] || []).push(m); });
+    const keys = Object.keys(months).sort().reverse();
+    $("monthly").innerHTML = keys.length ? `<table><thead><tr><th>الشهر</th><th>المباريات</th><th>متوسط التقييم</th><th>مجموع التصديات</th></tr></thead><tbody>${keys.map(k => `
+      <tr><td>${esc(k)}</td><td>${months[k].length}</td><td>${fmt(avg(months[k].map(x => x.rating)))}</td><td>${months[k].reduce((a, x) => a + x.saves, 0)}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">لا توجد بيانات شهرية بعد</div>`;
+  }
+
+  function renderProfile(){
+    $("pName").value = data.profile.name || "";
+    $("pAge").value = data.profile.age || "";
+    $("pTeam").value = data.profile.team || "";
+    $("pHand").value = data.profile.hand || "يمين";
+    $("title").textContent = "تطور " + (data.profile.name || "اللاعب") + " - حارس المرمى";
+  }
+
+  function render(){
+    renderHome(); renderMatches(); renderTraining(); renderProgress(); renderProfile();
+  }
+  render();
+})();
+</script>
+</body>
+</html>
