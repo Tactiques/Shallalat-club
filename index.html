@@ -88,6 +88,19 @@
             </select></div>
           <div><label>دقائق التدريب</label><input type="number" id="dMinutes" min="0" value="60"></div>
         </div>
+        <div style="background:#f4f7f5;border-radius:10px;padding:10px;margin-bottom:10px">
+          <p class="note"><b>الطاقة (1-10):</b> 1-3 متعب جداً أو مريض، 4-5 نشاط منخفض، 6-7 جيدة ويستطيع التدريب، 8-10 نشيط ومتحمس.</p>
+          <p class="note"><b>المزاج (1-10):</b> 1-3 متضايق أو متوتر، 4-5 عادي مع بعض الضيق، 6-7 مرتاح ومستعد، 8-10 سعيد ومتحمس للتدريب.</p>
+          <p class="note">قيّم الطاقة والمزاج بعد عودته من المدرسة وقبل التدريب، وليس بعد المباراة.</p>
+        </div>
+        <div class="grid">
+          <div><label>الفطور</label>
+            <select id="dBreakfast"><option>مناسب</option><option>خفيف</option><option>لم يأكل</option></select></div>
+          <div><label>التغذية خلال اليوم</label>
+            <select id="dFood"><option>ممتازة</option><option>جيدة</option><option>متوسطة</option><option>ضعيفة</option></select></div>
+          <div><label>الماء (لترات)</label><input type="number" id="dWater" min="0" max="10" step="0.5" value="1.5"></div>
+        </div>
+        <p class="note"><b>التغذية:</b> ممتازة = وجبات منتظمة فيها خضر وفواكه وبروتين (لحم أو بيض أو بقوليات)، جيدة = أغلب الوجبات صحية مع بعض الاستثناءات، متوسطة = وجبات غير منتظمة أو كثير من الحلويات والمقليات، ضعيفة = أكل قليل جداً أو وجبات سريعة معظم اليوم.</p>
         <label>تمارين الحراسة التي تمت اليوم</label>
         <div class="checks" id="dDrills">
           <label><input type="checkbox" value="تصدي أرضي"> تصدي أرضي</label>
@@ -197,6 +210,9 @@
     $("dSaves").value = d ? d.saves : 0;
     $("dConceded").value = d ? d.conceded : 0;
     $("dNote").value = d ? d.note : "";
+    $("dBreakfast").value = (d && d.breakfast) || "مناسب";
+    $("dFood").value = (d && d.food) || "جيدة";
+    $("dWater").value = (d && d.water !== undefined) ? d.water : 1.5;
     document.querySelectorAll("#dDrills input").forEach(c => c.checked = !!(d && d.drills.includes(c.value)));
   }
 
@@ -208,6 +224,7 @@
       mood: Number($("dMood").value) || 0, type: $("dType").value, minutes: Number($("dMinutes").value) || 0,
       drills: [...document.querySelectorAll("#dDrills input:checked")].map(c => c.value),
       saves: Number($("dSaves").value) || 0, conceded: Number($("dConceded").value) || 0,
+      breakfast: $("dBreakfast").value, food: $("dFood").value, water: Number($("dWater").value) || 0,
       note: $("dNote").value.trim()
     };
     save();
