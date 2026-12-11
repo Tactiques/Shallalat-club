@@ -116,6 +116,13 @@
           <div><label>تصديات في المباراة (إن وُجدت)</label><input type="number" id="dSaves" min="0" value="0"></div>
           <div><label>أهداف مستقبلة (إن وُجدت)</label><input type="number" id="dConceded" min="0" value="0"></div>
         </div>
+        <div class="grid">
+          <div><label>شدة الحصة</label>
+            <select id="dIntensity"><option>خفيف</option><option selected>متوسط</option><option>عالٍ</option></select></div>
+          <div><label>الثقة والحالة النفسية من 10</label><input type="number" id="dPsych" min="1" max="10" value="7"></div>
+        </div>
+        <label>ملاحظة المدرب أو الأب</label>
+        <textarea id="dCoach" placeholder="ملاحظة من المدرب أو ملاحظة ملاحظة من الأب"></textarea>
         <label>ملاحظة اليوم</label>
         <textarea id="dNote" placeholder="ما الذي تحسّن؟ وما الذي يحتاج عملاً؟"></textarea>
         <button class="btn" type="submit">حفظ اليوم</button>
@@ -213,6 +220,9 @@
     $("dBreakfast").value = (d && d.breakfast) || "مناسب";
     $("dFood").value = (d && d.food) || "جيدة";
     $("dWater").value = (d && d.water !== undefined) ? d.water : 1.5;
+    $("dIntensity").value = (d && d.intensity) || "متوسط";
+    $("dPsych").value = (d && d.psych !== undefined) ? d.psych : 7;
+    $("dCoach").value = (d && d.coach) || "";
     document.querySelectorAll("#dDrills input").forEach(c => c.checked = !!(d && d.drills.includes(c.value)));
   }
 
@@ -225,6 +235,7 @@
       drills: [...document.querySelectorAll("#dDrills input:checked")].map(c => c.value),
       saves: Number($("dSaves").value) || 0, conceded: Number($("dConceded").value) || 0,
       breakfast: $("dBreakfast").value, food: $("dFood").value, water: Number($("dWater").value) || 0,
+      intensity: $("dIntensity").value, psych: Number($("dPsych").value) || 0, coach: $("dCoach").value.trim(),
       note: $("dNote").value.trim()
     };
     save();
@@ -256,7 +267,7 @@
       const d = data.days[k];
       return `<tr><td>${esc(k)}</td><td>${esc(d.type)}</td><td>${d.minutes}</td><td>${d.sleep}</td><td>${d.energy}</td><td>${d.mood}</td>
         <td><button class="btn ghost small" onclick="loadDay('${esc(k)}')">تعديل</button> <button class="btn danger small" onclick="delDay('${esc(k)}')">حذف</button></td></tr>
-        ${d.drills.length || d.note ? `<tr><td colspan="7" class="note">${d.drills.map(x => `<span class="tag">${esc(x)}</span>`).join("")} ${esc(d.note)}</td></tr>` : ""}`;
+        ${d.drills.length || d.note ? `<tr><td colspan="7" class="note">${d.drills.map(x => `<span class="tag">${esc(x)}</span>`).join("")} ${esc(d.note)} ${d.coach ? "| المدرب: " + esc(d.coach) : ""} ${d.intensity ? "| الشدة: " + esc(d.intensity) : ""}</td></tr>` : ""}`;
     }).join("")}</tbody></table>` : `<div class="empty">لا توجد أيام مسجّلة بعد</div>`;
   }
   window.loadDay = k => {
